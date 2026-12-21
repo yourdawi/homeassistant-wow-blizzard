@@ -1,1 +1,4 @@
 pytest-homeassistant-custom-component
+# habluetooth 10 removed util.recover_adapter, which the plugin's bluetooth
+# fixture still patches; drop this pin once the plugin no longer does that
+habluetooth<10
