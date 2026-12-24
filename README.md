@@ -391,7 +391,7 @@ The header is always shown: portrait, name, title, level, race, class and spec i
 | `guild` | Crest, members, members at max level, your rank, guild master, founding date, guild achievements and the latest guild activity |
 | `hunter_pet` | The hunter's pets with level and the active one |
 
-A section the character has no data for is left out, also when it is in `sections`. Select a value to open the entity's history.
+A section the character has no data for is left out, also when it is in `sections`. Click a section heading to collapse or expand it. Select a value to open the entity's history.
 
 Cards from the first version with `show_stats`, `show_progress` and `show_equipment` keep working; the editor converts them to `sections` when you change them.
 

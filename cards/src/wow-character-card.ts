@@ -48,6 +48,8 @@ export function configSections(config: Partial<CharacterCardConfig>): SectionId[
 }
 
 export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
+  private _collapsedSections = new Set<SectionId>();
+
   // --- Card API --------------------------------------------------------------
 
   static getStubConfig(hass: HomeAssistant) {
@@ -91,7 +93,10 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
 
   getCardSize(): number {
     const sections = this._config ? configSections(this._config) : DEFAULT_SECTIONS;
-    return 3 + sections.reduce((size, id) => size + (id === "equipment" ? 7 : id === "overview" || id === "progress" ? 1 : 3), 0);
+    return 3 + sections.reduce((size, id) => {
+      if (this._collapsedSections.has(id)) return size;
+      return size + (id === "equipment" ? 7 : id === "overview" || id === "progress" ? 1 : 3);
+    }, 0);
   }
 
   protected watched(): HassEntityState[] {
@@ -126,10 +131,24 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
           : nothing}
         <div class="content">
           ${this._renderHeader(profile, entities)}
-          ${sections.map((id) => RENDERERS[id](ctx))}
+          ${sections.map((id) =>
+            RENDERERS[id]({
+              ...ctx,
+              sectionState: {
+                collapsed: this._collapsedSections.has(id),
+                toggle: () => this._toggleSection(id),
+              },
+            }),
+          )}
         </div>
       </ha-card>
     `;
+  }
+
+  private _toggleSection(id: SectionId) {
+    if (this._collapsedSections.has(id)) this._collapsedSections.delete(id);
+    else this._collapsedSections.add(id);
+    this.requestUpdate();
   }
 
   private _renderHeader(profile: Record<string, any>, entities: CharacterEntities) {
