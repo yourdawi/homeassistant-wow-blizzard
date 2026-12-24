@@ -40,7 +40,15 @@ export function section(ctx: BlockContext, title: StringKey | { text: string }, 
             </button>`
           : heading}
       </h3>
-      ${ctx.sectionState?.collapsed ? nothing : body}
+      ${ctx.sectionState
+        ? html`<div
+            class="section-content${ctx.sectionState.collapsed ? " collapsed" : ""}"
+            aria-hidden=${ctx.sectionState.collapsed}
+            ?inert=${ctx.sectionState.collapsed}
+          >
+            <div class="section-content-inner">${body}</div>
+          </div>`
+        : body}
     </section>
   `;
 }
@@ -179,6 +187,25 @@ export const blockStyles = css`
   }
   .section-toggle[aria-expanded="false"] .section-chevron {
     transform: translateY(0) rotate(-45deg);
+  }
+  .section-content {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 220ms ease, opacity 160ms ease;
+  }
+  .section-content.collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .section-content-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-content {
+      transition: none;
+    }
   }
   .section-label {
     font-size: 0.7rem;
