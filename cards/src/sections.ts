@@ -116,14 +116,16 @@ const equipment: Renderer = (ctx) => {
   if (!items.length) return nothing;
   const bySlot = new Map(items.map((item) => [item.slot_type, item]));
   const weapons = SLOTS_WEAPONS.filter((s) => bySlot.has(s) || s !== "RANGED");
-  return html`
-    <div class="paperdoll">
+  return section(
+    ctx,
+    "section_equipment",
+    html`<div class="paperdoll">
       <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s)))}</div>
       <div class="figure" style=${ctx.render ? `background-image: ${cssUrl(ctx.render)}` : ""}></div>
       <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s)))}</div>
       <div class="weapons">${weapons.map((s) => slot(bySlot.get(s)))}</div>
-    </div>
-  `;
+    </div>`,
+  );
 };
 
 const PRIMARY_STATS: Array<[string, StringKey]> = [
