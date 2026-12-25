@@ -28,6 +28,7 @@ export interface CharacterCardConfig extends LovelaceCardConfig {
   /** Sections in display order; see SECTIONS in data.ts */
   sections?: SectionId[];
   show_render?: boolean;
+  collapse_sections_by_default?: boolean;
   // Options of the first version, still read when sections is not set
   show_stats?: boolean;
   show_progress?: boolean;
@@ -48,7 +49,7 @@ export function configSections(config: Partial<CharacterCardConfig>): SectionId[
 }
 
 export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
-  private _collapsedSections = new Set<SectionId>();
+  private _sectionOverrides = new Map<SectionId, boolean>();
 
   // --- Card API --------------------------------------------------------------
 
@@ -64,11 +65,13 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         deviceField("device", CHARACTER_MODEL),
         listField("sections", available.map((id) => ({ value: id, label: t(`section_${id}` as StringKey) }))),
         { name: "show_render", selector: { boolean: {} } },
+        { name: "collapse_sections_by_default", selector: { boolean: {} } },
       ],
       data: {
         device: config.device || undefined,
         sections: configSections(config).filter((id) => available.includes(id)),
         show_render: config.show_render !== false,
+        collapse_sections_by_default: config.collapse_sections_by_default === true,
       },
     };
   }
@@ -81,6 +84,8 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     for (const key of LEGACY_KEYS) delete next[key];
     if (value.show_render) delete next.show_render;
     else next.show_render = false;
+    if (value.collapse_sections_by_default) next.collapse_sections_by_default = true;
+    else delete next.collapse_sections_by_default;
     return next;
   }
 
@@ -88,13 +93,16 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     if (config?.sections !== undefined && !Array.isArray(config.sections)) {
       throw new Error("sections must be a list, e.g. [overview, progress]");
     }
+    if (this._config?.collapse_sections_by_default !== config?.collapse_sections_by_default) {
+      this._sectionOverrides.clear();
+    }
     super.setConfig(config);
   }
 
   getCardSize(): number {
     const sections = this._config ? configSections(this._config) : DEFAULT_SECTIONS;
     return 3 + sections.reduce((size, id) => {
-      if (this._collapsedSections.has(id)) return size;
+      if (this._isSectionCollapsed(id)) return size;
       return size + (id === "equipment" ? 7 : id === "overview" || id === "progress" ? 1 : 3);
     }, 0);
   }
@@ -135,7 +143,7 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
             RENDERERS[id]({
               ...ctx,
               sectionState: {
-                collapsed: this._collapsedSections.has(id),
+                collapsed: this._isSectionCollapsed(id),
                 toggle: () => this._toggleSection(id),
               },
             }),
@@ -146,9 +154,12 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
   }
 
   private _toggleSection(id: SectionId) {
-    if (this._collapsedSections.has(id)) this._collapsedSections.delete(id);
-    else this._collapsedSections.add(id);
+    this._sectionOverrides.set(id, !this._isSectionCollapsed(id));
     this.requestUpdate();
+  }
+
+  private _isSectionCollapsed(id: SectionId): boolean {
+    return this._sectionOverrides.get(id) ?? (this._config?.collapse_sections_by_default === true);
   }
 
   private _renderHeader(profile: Record<string, any>, entities: CharacterEntities) {

@@ -349,7 +349,7 @@ The screenshots show made-up data, not real characters.
 
 ### Character card
 
-Edit a dashboard, select **Add card** and choose **WoW Character** (under the community cards). Pick a character, then choose its sections under **Sections**. The list only offers the sections the character has data for, so a Classic character has no Mythic+ section. Drag the sections to change their order.
+Edit a dashboard, select **Add card** and choose **WoW Character** (under the community cards). Pick a character, then choose its sections under **Sections**. The list only offers the sections the character has data for, so a Classic character has no Mythic+ section. Drag the sections to change their order. Enable **Start sections collapsed** to have each section initially collapsed; sections are expanded by default.
 
 <img width="30%" alt="Character card with overview, progress and equipment" src="https://raw.githubusercontent.com/yourdawi/homeassistant-wow-blizzard/main/docs/images/character-card-overview.webp" />
 <img width="30%" alt="Character card with attributes, talents, Mythic+ and raids" src="https://raw.githubusercontent.com/yourdawi/homeassistant-wow-blizzard/main/docs/images/character-card-details.webp" />
