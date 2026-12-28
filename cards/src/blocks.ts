@@ -470,6 +470,7 @@ export const blockStyles = css`
     background: #000;
     box-shadow: 0 0 6px color-mix(in srgb, var(--quality, #000) 40%, transparent);
     overflow: hidden;
+    isolation: isolate;
   }
   .slot.empty {
     border-color: rgba(255, 255, 255, 0.08);
