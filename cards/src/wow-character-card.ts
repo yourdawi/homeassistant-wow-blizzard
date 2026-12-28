@@ -20,6 +20,7 @@ import type { StringKey } from "./i18n";
 import { RENDERERS, type SectionContext } from "./sections";
 import { frameStyles, layoutStyles } from "./styles";
 import type { HassEntityState, HomeAssistant, LovelaceCardConfig } from "./types";
+import { loadWowheadTooltips } from "./wowhead";
 
 export const CARD_TYPE = "wow-character-card";
 
@@ -28,6 +29,7 @@ export interface CharacterCardConfig extends LovelaceCardConfig {
   /** Sections in display order; see SECTIONS in data.ts */
   sections?: SectionId[];
   show_render?: boolean;
+  wowhead_tooltips?: boolean;
   // Options of the first version, still read when sections is not set
   show_stats?: boolean;
   show_progress?: boolean;
@@ -62,11 +64,13 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         deviceField("device", CHARACTER_MODEL),
         listField("sections", available.map((id) => ({ value: id, label: t(`section_${id}` as StringKey) }))),
         { name: "show_render", selector: { boolean: {} } },
+        { name: "wowhead_tooltips", selector: { boolean: {} } },
       ],
       data: {
         device: config.device || undefined,
         sections: configSections(config).filter((id) => available.includes(id)),
         show_render: config.show_render !== false,
+        wowhead_tooltips: config.wowhead_tooltips !== false,
       },
     };
   }
@@ -79,6 +83,8 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     for (const key of LEGACY_KEYS) delete next[key];
     if (value.show_render) delete next.show_render;
     else next.show_render = false;
+    if (value.wowhead_tooltips) next.wowhead_tooltips = true;
+    else delete next.wowhead_tooltips;
     return next;
   }
 
@@ -86,8 +92,34 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     if (config?.sections !== undefined && !Array.isArray(config.sections)) {
       throw new Error("sections must be a list, e.g. [overview, progress]");
     }
+    if ((config?.wowhead_tooltips === true) !== (this._config?.wowhead_tooltips === true)) {
+      this._wowheadLoadAttempted = false;
+      this._wowheadReady = false;
+    }
     super.setConfig(config);
   }
+  
+  private _wowheadLoadAttempted = false;
+  private _wowheadReady = false;
+
+  protected updated() {
+    if (!this._config?.wowhead_tooltips || this._wowheadLoadAttempted) return;
+    this._wowheadLoadAttempted = true;
+    void loadWowheadTooltips().then((ready) => {
+      if (!this.isConnected || !this._config?.wowhead_tooltips) {
+        this._wowheadLoadAttempted = false;
+        return;
+      }
+      this._wowheadReady = ready;
+      if (ready) this.requestUpdate();
+    });
+  }
+
+  private _fallbackWowhead = () => {
+    if (!this._wowheadReady) return;
+    this._wowheadReady = false;
+    this.requestUpdate();
+  };
 
   getCardSize(): number {
     const sections = this._config ? configSections(this._config) : DEFAULT_SECTIONS;
@@ -117,10 +149,16 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     const faction = factionOf(profile.faction_type);
     const classColor = profile.class_color || "var(--wow-gold)";
     const render = this._config.show_render !== false ? profile.full_body_url || profile.avatar_url : undefined;
-    const ctx: SectionContext = { ...this.blockContext(entities), profile, render };
+    const ctx: SectionContext = {
+      ...this.blockContext(entities),
+      profile,
+      render,
+      wowheadTooltips: this._config.wowhead_tooltips === true && this._wowheadReady,
+    };
 
     return html`
-      <ha-card class=${faction} style="--class-color: ${classColor}">
+      
+      <ha-card class=${faction} style="--class-color: ${classColor}" @wowhead-tooltip-unavailable=${this._fallbackWowhead}>
         ${render && !sections.includes("equipment")
           ? html`<div class="render-bg" style="background-image: ${cssUrl(render)}"></div>`
           : nothing}

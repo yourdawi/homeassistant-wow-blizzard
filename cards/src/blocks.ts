@@ -490,4 +490,36 @@ export const blockStyles = css`
     color: #fff;
     text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
   }
+
+  .slot-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 99;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(240px, 75vw);
+    padding: 6px 8px;
+    border: 1px solid var(--wow-gold-dim);
+    border-radius: 4px;
+    background: var(--wow-panel);
+    color: var(--wow-text);
+    box-shadow: 0 2px 8px #000;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    pointer-events: auto;
+  }
+  
+  // position tooltip for left and right slots
+  .paperdoll > .slots:nth-of-type(1) .slot-tooltip {
+    left: 0;
+    transform: none;
+  }
+  .paperdoll > .slots:nth-of-type(3) .slot-tooltip {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
 `;
