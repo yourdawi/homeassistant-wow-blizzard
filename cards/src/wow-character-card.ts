@@ -32,6 +32,7 @@ export interface CharacterCardConfig extends LovelaceCardConfig {
   show_stats?: boolean;
   show_progress?: boolean;
   show_equipment?: boolean;
+  show_slot_effects?: boolean;
 }
 
 const LEGACY_KEYS = ["show_stats", "show_progress", "show_equipment"] as const;
@@ -62,11 +63,13 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         deviceField("device", CHARACTER_MODEL),
         listField("sections", available.map((id) => ({ value: id, label: t(`section_${id}` as StringKey) }))),
         { name: "show_render", selector: { boolean: {} } },
+        { name: "show_slot_effects", selector: { boolean: {} } },
       ],
       data: {
         device: config.device || undefined,
         sections: configSections(config).filter((id) => available.includes(id)),
         show_render: config.show_render !== false,
+        show_slot_effects: config.show_slot_effects !== false,
       },
     };
   }
@@ -79,6 +82,8 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     for (const key of LEGACY_KEYS) delete next[key];
     if (value.show_render) delete next.show_render;
     else next.show_render = false;
+    if (value.show_slot_effects) delete next.show_slot_effects;
+    else next.show_slot_effects = false;
     return next;
   }
 
@@ -116,8 +121,9 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     const sections = configSections(this._config).filter((id) => available.includes(id));
     const faction = factionOf(profile.faction_type);
     const classColor = profile.class_color || "var(--wow-gold)";
+    const showSlotEffects = this._config.show_slot_effects !== false;
     const render = this._config.show_render !== false ? profile.full_body_url || profile.avatar_url : undefined;
-    const ctx: SectionContext = { ...this.blockContext(entities), profile, render };
+    const ctx: SectionContext = { ...this.blockContext(entities), profile, render, showSlotEffects };
 
     return html`
       <ha-card class=${faction} style="--class-color: ${classColor}">
