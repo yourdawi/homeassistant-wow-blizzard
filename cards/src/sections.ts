@@ -226,12 +226,13 @@ const equipment: Renderer = (ctx) => {
   if (!items.length) return nothing;
   const bySlot = new Map(items.map((item) => [item.slot_type, item]));
   const weapons = SLOTS_WEAPONS.filter((s) => bySlot.has(s) || s !== "RANGED");
+  const showSlotEffects = ctx.showSlotEffects !== false;
   return html`
     <div class="paperdoll">
-      <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s)))}</div>
+      <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s), showSlotEffects))}</div>
       <div class="figure" style=${ctx.render ? `background-image: ${cssUrl(ctx.render)}` : ""}></div>
-      <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s)))}</div>
-      <div class="weapons">${weapons.map((s) => slot(bySlot.get(s)))}</div>
+      <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), showSlotEffects))}</div>
+      <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), showSlotEffects))}</div>
     </div>
   `;
 };
