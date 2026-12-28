@@ -490,4 +490,125 @@ export const blockStyles = css`
     color: #fff;
     text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
   }
+  /* Gem pips: diamonds centered on the right border */
+  .slot-pips {
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+  }
+
+  .slot-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
+    transform: rotate(45deg);
+    border: 1.5px solid var(--wow-gold, #c8a95c);
+    box-shadow:
+      inset 0 0 0 1px var(--quality, #c8a95c),
+      0 0 2px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+  }
+
+  .slot-pip.filled {
+    background: #5ce1e6;
+  }
+
+  .slot-pip.empty {
+    background: rgba(150, 127, 68, 0.92);
+  }
+
+  /* Transmog pill: bottom-left corner, glyph nudged up for optical centering */
+  .slot-badges {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transform: translate(-45%, 45%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .slot-badge.badge-transmog {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    padding: 0;
+    border-radius: 999px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #d084ff;
+    background: rgba(12, 14, 20, 0.95);
+    border: 1.5px solid var(--quality, rgba(208, 132, 255, 0.85));
+    box-shadow:
+      inset 0 0 0 1px var(--wow-gold, #c8a95c),
+      0 0 2px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+  }
+
+  .slot-badge.badge-transmog::first-line,
+  .badge-transmog-glyph {
+    position: relative;
+    top: -1px;
+  }
+   /* Subtle, desynced border glint for permanently enchanted items */
+  .slot.enchanted::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 6px;
+    padding: 2px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      120deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.08) 44%,
+      rgba(215, 255, 225, 0.85) 50%,
+      rgba(255, 255, 255, 0.08) 56%,
+      transparent 70%
+    );
+    background-size: 260% 260%;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: enchant-border-glint 4.2s ease-in-out infinite;
+  }
+  }
+  
+  .slot.enchant-p0::before { animation-delay: 0s;     animation-duration: 3.7s; }
+  .slot.enchant-p1::before { animation-delay: -0.65s; animation-duration: 4.1s; }
+  .slot.enchant-p2::before { animation-delay: -1.3s;  animation-duration: 4.5s; }
+  .slot.enchant-p3::before { animation-delay: -1.95s; animation-duration: 3.9s; }
+  .slot.enchant-p4::before { animation-delay: -2.6s;  animation-duration: 4.8s; }
+  .slot.enchant-p5::before { animation-delay: -3.25s; animation-duration: 4.3s; }
+  .slot.enchant-p6::before { animation-delay: -3.8s;  animation-duration: 4.6s; }
+  .slot.enchant-p7::before { animation-delay: -4.15s; animation-duration: 4.0s; }
+  
+  @keyframes enchant-border-glint {
+    0%, 65% {
+      background-position: 130% 130%;
+      opacity: 0.25;
+    }
+    82% {
+      opacity: 0.95;
+    }
+    100% {
+      background-position: -30% -30%;
+      opacity: 0.25;
+    }
+  }
 `;
