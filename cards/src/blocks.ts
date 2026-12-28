@@ -469,7 +469,6 @@ export const blockStyles = css`
     border: 2px solid var(--quality, #333);
     background: #000;
     box-shadow: 0 0 6px color-mix(in srgb, var(--quality, #000) 40%, transparent);
-    overflow: hidden;
     isolation: isolate;
   }
   .slot.empty {
@@ -481,6 +480,7 @@ export const blockStyles = css`
     width: 100%;
     height: 100%;
     display: block;
+    overflow: hidden;
   }
   .slot-ilvl {
     position: absolute;
@@ -588,7 +588,7 @@ export const blockStyles = css`
     mask-composite: exclude;
     animation: enchant-border-glint 4.2s ease-in-out infinite;
   }
-  }
+
   
   .slot.enchant-p0::before { animation-delay: 0s;     animation-duration: 3.7s; }
   .slot.enchant-p1::before { animation-delay: -0.65s; animation-duration: 4.1s; }
