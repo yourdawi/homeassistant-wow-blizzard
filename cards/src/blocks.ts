@@ -613,4 +613,11 @@ export const blockStyles = css`
       opacity: 0.25;
     }
   }
+  
+  @media (prefers-reduced-motion: reduce) {
+  .slot.enchanted::before,
+  .slot.enchanted::after {
+    animation: none;
+  }
+}
 `;
