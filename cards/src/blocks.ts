@@ -535,7 +535,39 @@ export const blockStyles = css`
     border: 2px solid var(--quality, #333);
     background: #000;
     box-shadow: 0 0 6px color-mix(in srgb, var(--quality, #000) 40%, transparent);
-    overflow: hidden;
+  }
+  .slot-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(240px, 75vw);
+    padding: 6px 8px;
+    border: 1px solid var(--wow-gold-dim);
+    border-radius: 4px;
+    background: var(--wow-panel);
+    color: var(--wow-text);
+    box-shadow: 0 2px 8px #000;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    pointer-events: none;
+  }
+  .slot:hover .slot-tooltip,
+  .slot:focus .slot-tooltip {
+    display: block;
+  }
+  .paperdoll > .slots:first-child .slot-tooltip {
+    left: 0;
+    transform: none;
+  }
+  .paperdoll > .slots:nth-of-type(3) .slot-tooltip {
+    right: 0;
+    left: auto;
+    transform: none;
   }
   .slot.empty {
     border-color: rgba(255, 255, 255, 0.08);
@@ -546,6 +578,7 @@ export const blockStyles = css`
     width: 100%;
     height: 100%;
     display: block;
+    border-radius: 2px;
   }
   .slot-ilvl {
     position: absolute;
