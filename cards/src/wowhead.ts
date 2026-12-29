@@ -11,7 +11,7 @@ const WOWHEAD_DOMAINS: Record<string, string> = {
   classicann: "tbc",
   forever: "forever",
 };
-function wowheadDomain(gameVersion: string): string {
+export function wowheadDomain(gameVersion: string): string {
   return WOWHEAD_DOMAINS[gameVersion.trim().toLowerCase()] ?? "";
 }
 
@@ -20,21 +20,23 @@ const WOWHEAD_LANGUAGES = ["de", "es", "fr", "it", "pt", "ru", "ko", "cn"];
 
 /** Wowhead's talent calculator with a loadout code, the same code the game exports. */
 // moved out of sections.ts for consistency with other Wowhead-related stuff
-function wowheadTalents(code: string, language: string): string {
+export function wowheadTalents(code: string, language: string): string {
   const lang = language.split("-")[0];
   const prefix = WOWHEAD_LANGUAGES.includes(lang) ? `/${lang}` : "";
   return `https://www.wowhead.com${prefix}/talent-calc/blizzard/${encodeURIComponent(code)}`;
 }
 
 // Get bonus enchants (aka random enchantments) used in some versions
-function bonusList(value: unknown): number[] | undefined {
+export function wowheadBonusList(value: unknown): number[] | undefined {
   if (!Array.isArray(value)) return undefined;
-  const ids = value.map(positiveInt).filter((id): id is number => id !== undefined);
+  const ids = value.flatMap((v) =>
+    typeof v === "number" && Number.isInteger(v) && v > 0 ? [v] : []
+  );  
   return ids.length ? ids : undefined;
 }
 
 /** Wowhead item page, using a localized site when available. */
-function wowheadItem(
+export function wowheadItem(
   itemId: number,
   language: string,
   domain: string,
@@ -55,6 +57,7 @@ function wowheadItem(
     .filter(Boolean)
     .join("&");
   return `https://www.wowhead.com${versionPrefix}${localePrefix}/item=${itemId}${query ? `?${query}` : ""}`;
+  }
   
 interface WowheadTooltipsApi {
   triggerTooltip?: (target: HTMLAnchorElement, event: MouseEvent) => void;

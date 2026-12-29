@@ -490,6 +490,12 @@ export const blockStyles = css`
     color: #fff;
     text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
   }
+  
+  .slot-wowhead {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 
   .slot-tooltip {
     display: none;

@@ -70,7 +70,7 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         device: config.device || undefined,
         sections: configSections(config).filter((id) => available.includes(id)),
         show_render: config.show_render !== false,
-        wowhead_tooltips: config.wowhead_tooltips !== false,
+        wowhead_tooltips: config.wowhead_tooltips === true,
       },
     };
   }
@@ -157,7 +157,6 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     };
 
     return html`
-      
       <ha-card class=${faction} style="--class-color: ${classColor}" @wowhead-tooltip-unavailable=${this._fallbackWowhead}>
         ${render && !sections.includes("equipment")
           ? html`<div class="render-bg" style="background-image: ${cssUrl(render)}"></div>`

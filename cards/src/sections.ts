@@ -14,6 +14,10 @@ import {
 } from "./data";
 import type { StringKey } from "./i18n";
 import { 
+  wowheadTalents,
+  wowheadBonusList,
+  wowheadDomain,
+  wowheadItem,
   hideWowheadTooltip, 
   moveWowheadTooltip, 
   showWowheadTooltip, 
@@ -23,6 +27,7 @@ import {
 export interface SectionContext extends BlockContext {
   profile: Record<string, any>;
   render?: string;
+  wowheadTooltips?: boolean;
 }
 
 type Renderer = (ctx: SectionContext) => TemplateResult | typeof nothing;
@@ -102,7 +107,17 @@ const progress: Renderer = (ctx) => {
   `;
 };
 
-function slot(item: EquippedItem | undefined, language: string, domain: string, wowheadTooltips: boolean) {
+function gemIds(item: EquippedItem): number[] | undefined {
+  const sockets = item.sockets;
+  if (!Array.isArray(sockets) || sockets.length === 0) {
+    return undefined;
+  }
+
+  const ids = sockets.map((socket) => positiveInt(socket.item_id) ?? 0);
+  return ids.some((id) => id > 0) ? ids : undefined;
+}
+
+function slot(item: EquippedItem | undefined, language: string, domain: string, wowheadTooltips?: boolean) {
   if (!item) return html`<div class="slot empty"></div>`;
   const level = item.item_level || undefined;
   const tooltip = [item.name, level ? `${item.slot} · ${level}` : item.slot, item.transmog ? `⟲ ${item.transmog}` : ""]
@@ -110,7 +125,7 @@ function slot(item: EquippedItem | undefined, language: string, domain: string, 
     .join("\n");
   const itemId = positiveInt(item.item_id);
   const enchantmentId = positiveInt(item.enchantment_id);
-  const bonus = bonusList(item.bonus_list);
+  const bonus = wowheadBonusList(item.bonus_list);
   const randId = nonZeroInt(item.rand_id);
   const transmogId = positiveInt(item.transmog_id);
   const gems = gemIds(item);
@@ -118,6 +133,20 @@ function slot(item: EquippedItem | undefined, language: string, domain: string, 
     itemId === undefined
       ? undefined
       : wowheadItem(itemId, language, domain, enchantmentId, bonus, randId, transmogId);
+  const wowheadData =
+    itemId === undefined
+      ? undefined
+      : [
+          `item=${itemId}`,
+          domain ? `domain=${domain}` : "",
+          enchantmentId === undefined ? "" : `ench=${enchantmentId}`,
+          bonus === undefined ? "" : `bonus=${bonus.join(":")}`,
+          randId === undefined ? "" : `rand=${randId}`,
+          transmogId === undefined ? "" : `transmog=${transmogId}`,
+          gems === undefined ? "" : `gems=${gems.join(":")}`,
+        ]
+          .filter(Boolean)
+          .join("&");
   const useWowheadTooltip = wowheadTooltips && wowheadUrl !== undefined;
   
   return html`
@@ -155,7 +184,7 @@ const equipment: Renderer = (ctx) => {
       <div class="figure" style=${ctx.render ? `background-image: ${cssUrl(ctx.render)}` : ""}></div>
       <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), ctx.lang, domain, ctx.wowheadTooltips))}</div>
       <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), ctx.lang, domain, ctx.wowheadTooltips))}</div>
-    </div>`,
+    </div>`
 };
 
 const PRIMARY_STATS: Array<[string, StringKey]> = [
