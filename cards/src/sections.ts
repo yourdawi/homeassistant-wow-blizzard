@@ -104,9 +104,17 @@ function slot(item?: EquippedItem) {
     .filter(Boolean)
     .join("\n");
   return html`
-    <div class="slot" style="--quality: ${item.quality_color}" title=${tooltip}>
+    <div
+      class="slot"
+      style="--quality: ${item.quality_color}"
+      role="img"
+      aria-label=${tooltip}
+      tabindex="0"
+      @touchstart=${(event: TouchEvent) => (event.currentTarget as HTMLElement).focus()}
+    >
       ${item.icon ? html`<img src=${item.icon} alt=${item.name} loading="lazy" />` : nothing}
       ${level ? html`<span class="slot-ilvl">${level}</span>` : nothing}
+      <span class="slot-tooltip" aria-hidden="true">${tooltip}</span>
     </div>
   `;
 }
