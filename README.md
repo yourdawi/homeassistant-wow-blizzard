@@ -370,7 +370,7 @@ sections:
 | `device` | – | The character device. Required. The editor only lists World of Warcraft characters. |
 | `sections` | `[overview, progress]` | The sections below the header, in this order. See the table below. |
 | `show_render` | `true` | Shows the character render in the background, or between the item slots of the equipment section. |
-| `show_slot_effects` | `true` | Show socket/gems, transmog indicator, and enchantment glint animation on gear slots.
+| `show_slot_effects` | `true` | Show socket/gems, transmog indicator, and enchantment glint animation on gear slots. |
 
 The header is always shown: portrait, name, title, level, race, class and spec in class color, guild, realm and item level.
 
