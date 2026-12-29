@@ -368,7 +368,7 @@ sections:
 | Option | Default | Description |
 | --- | --- | --- |
 | `device` | – | The character device. Required. The editor only lists World of Warcraft characters. |
-| `card_id`| - | Provide an optional, unique identifier for duplicated cards to prevent collapse/expand section states from being shared on loading/refersh. This is only needed if the cards have the exact same character and sections.
+| `card_id` | – | Provide an optional, unique identifier for duplicated cards to prevent collapse/expand section states from being shared on loading/refresh. This is only needed if the cards have the exact same character and sections. |
 | `sections` | `[overview, progress]` | The sections below the header, in this order. See the table below. |
 | `show_render` | `true` | Shows the character render in the background, or between the item slots of the equipment section. |
 
