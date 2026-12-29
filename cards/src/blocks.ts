@@ -204,7 +204,7 @@ export const blockStyles = css`
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--section-gap, 12px);
+    gap: 8px; 
   }
   @media (prefers-reduced-motion: reduce) {
   .section-chevron,
