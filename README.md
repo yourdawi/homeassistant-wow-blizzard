@@ -198,13 +198,6 @@ Each character becomes a device named `<Character> (<realm>)`, each realm become
 | RBG Rating | `sensor.thrall_stormrage_rbg_rating` | PvP, Retail and Classic Progression |
 | Honor Level | `sensor.thrall_stormrage_honor_level` | PvP, Retail |
 | PvP Wins (Season) | `sensor.thrall_stormrage_pvp_wins_season` | Sum over the tracked brackets |
-
-Classic Progression and Anniversary characters get `title_cutoffs` on the bracket sensors instead: every title of the season (for example Gladiator, Duelist, Rival) with the rating it needs, highest first.
-
-The rated PvP sensors only count the current season (Retail, Classic Progression and Anniversary). Blizzard returns the last season a character played; ratings from an older season show as 0, with the old rating in `last_season_rating`. Every bracket sensor has `season_played`, `season_won`, `season_lost`, `weekly_played` and `weekly_won`, and 3v3 / RBG show the `gladiator_cutoff` / `hero_cutoff`.
-
-With **PvP leaderboards** enabled, the bracket sensors of every bracket a Retail, Classic Progression or Anniversary character played this season also get `leaderboard_rank` (place on the regional leaderboard, `null` if not on it), `leaderboard_entries` and `leaderboard_min_rating` (the rating needed to be listed). Blizzard only lists the best players of the region, about 5000 per bracket. Each leaderboard needed by one of your characters is downloaded once per hour (about 2 MB).
-
 | LFR / Normal / Heroic / Mythic Progress | `sensor.thrall_stormrage_mythic_progress` | Bosses defeated in the current expansion's raids |
 | Total Boss Kills | `sensor.thrall_stormrage_total_boss_kills` | Bosses defeated across all raids, lifetime |
 | M+ Score | `sensor.thrall_stormrage_m_score` | Current season |
@@ -235,6 +228,12 @@ With **PvP leaderboards** enabled, the bracket sensors of every bracket a Retail
 | Guild Members at Max Level | `sensor.thrall_stormrage_guild_members_at_max_level` | Guild; members at the highest level in the guild (`max_level`), per class in `members_by_class`, class colors in `class_colors` |
 | Guild Rank | `sensor.thrall_stormrage_guild_rank` | Guild; the character's rank number, 0 is the guild master (the API has no rank names) |
 | Guild Achievements | `sensor.thrall_stormrage_guild_achievements` | Guild, Retail and Classic Progression; `total_points`, progress per category and the 10 most recent achievements |
+
+Classic Progression and Anniversary characters get `title_cutoffs` on the bracket sensors instead: every title of the season (for example Gladiator, Duelist, Rival) with the rating it needs, highest first.
+
+The rated PvP sensors only count the current season (Retail, Classic Progression and Anniversary). Blizzard returns the last season a character played; ratings from an older season show as 0, with the old rating in `last_season_rating`. Every bracket sensor has `season_played`, `season_won`, `season_lost`, `weekly_played` and `weekly_won`, and 3v3 / RBG show the `gladiator_cutoff` / `hero_cutoff`.
+
+With **PvP leaderboards** enabled, the bracket sensors of every bracket a Retail, Classic Progression or Anniversary character played this season also get `leaderboard_rank` (place on the regional leaderboard, `null` if not on it), `leaderboard_entries` and `leaderboard_min_rating` (the rating needed to be listed). Blizzard only lists the best players of the region, about 5000 per bracket. Each leaderboard needed by one of your characters is downloaded once per hour (about 2 MB).
 
 Attributes on every character sensor: `character_name`, `realm`, `character_class`, `class_color`, `character_race`, `gender`, `character_level`, `guild`, `faction`, `active_spec`, `last_login`, `game_version`, `category`.
 
