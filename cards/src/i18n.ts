@@ -288,7 +288,7 @@ const STRINGS: Record<string, Record<StringKey, string>> = {
     device_auction: "Auktionshaus",
     show_render: "Charakterbild anzeigen",
     show_slot_effects: "Details und Animationen bei Ausrüstungsslots anzeigen",
-    sslot_enchanted: "Verzaubert",
+    slot_enchanted: "Verzaubert",
     slot_gems: "{filled}/{total} Edelsteine",
     slot_sockets_empty: "{count} leere Sockel",
     card_name: "WoW-Charakter",
