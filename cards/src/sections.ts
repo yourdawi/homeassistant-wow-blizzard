@@ -150,7 +150,7 @@ function slot(item: EquippedItem | undefined, language: string, domain: string, 
   const useWowheadTooltip = wowheadTooltips && wowheadUrl !== undefined;
   
   return html`
-    <div class="slot" style="--quality: ${item.quality_color}" title=${tooltip}>
+    <div class="slot" style="--quality: ${item.quality_color}" title=${useWowheadTooltip ? nothing : tooltip}>
       ${item.icon
         ? useWowheadTooltip
           ? html`<a
