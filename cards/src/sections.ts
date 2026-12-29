@@ -129,7 +129,7 @@ function slot(item: EquippedItem | undefined, language: string, domain: string, 
   const randId = nonZeroInt(item.rand_id);
   const transmogId = positiveInt(item.transmog_id);
   const gems = gemIds(item);
-  const pcs = item.set_equipped_pieces;
+  const pcs = item.set_equipped_pieces
   ?.map(positiveInt)
   .filter((id): id is number => id !== undefined);
   const wowheadUrl =
