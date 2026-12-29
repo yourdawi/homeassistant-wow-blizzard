@@ -136,6 +136,7 @@ export interface EquippedItem {
   stats?: Record<string, number>;
   bonus_list?: number[] | null;
   rand_id?: number | null;
+  set_equipped_pieces?: number[] | null;
 }
 
 /** Paper doll layout: left column, right column, weapons below. */
