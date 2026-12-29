@@ -477,22 +477,12 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
                 for pid in [_positive_int((entry.get("item") or {}).get("id"))]
                 if pid is not None
               ]
-              effects = [
-                {
-                  "display_string": eff.get("display_string"),
-                  "required_count": _positive_int(eff.get("required_count")),
-                  "is_active": bool(eff.get("is_active")),
-                  }
-                for eff in (set_raw.get("effects") or [])
-                if isinstance(eff, dict) and eff.get("display_string")
-              ]
-              if set_id is not None or effects:
+              if set_id is not None:
                 set_info = {
                   "id": set_id,
                   "name": item_set.get("name"),
                   "display_string": set_raw.get("display_string"),
                   "equipped_item_ids": equipped_ids,
-                  "effects": effects,
                   }
                 
             items.append({
@@ -520,7 +510,7 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
                 "transmog": transmog_item.get("name") if transmog_id is not None else None,
                 "transmog_id": transmog_id,
                 # Record set info, including which pieces are eqiupped
-                "set_equipped_pieces": set_info.get("equipped_ids"),
+                "set_equipped_pieces": set_info.get("equipped_item_ids") if set_info else None,
             })
         return items
 
