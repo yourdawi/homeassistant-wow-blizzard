@@ -558,11 +558,12 @@ export const blockStyles = css`
     pointer-events: none;
   }
 
-  .slot-badge.badge-transmog::first-line,
   .badge-transmog-glyph {
-    position: relative;
-    top: -1px;
+    display: inline-block;
+    line-height: 1;
+    transform: translateY(-0.6px);
   }
+  
    /* Subtle, desynced border glint for permanently enchanted items */
   .slot.enchanted::before {
     content: "";
