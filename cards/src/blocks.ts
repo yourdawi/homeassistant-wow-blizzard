@@ -193,14 +193,18 @@ export const blockStyles = css`
     grid-template-rows: 1fr;
     opacity: 1;
     transition: grid-template-rows 220ms ease, opacity 160ms ease;
+    overflow: visible;
   }
   .section-content.collapsed {
     grid-template-rows: 0fr;
     opacity: 0;
+    overflow: hidden;
   }
   .section-content-inner {
-    min-height: 0;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap, 12px);
+}
   }
   @media (prefers-reduced-motion: reduce) {
     .section-content {
