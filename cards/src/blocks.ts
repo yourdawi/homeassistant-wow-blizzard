@@ -205,13 +205,13 @@ export const blockStyles = css`
     display: flex;
     flex-direction: column;
     gap: var(--section-gap, 12px);
-}
   }
   @media (prefers-reduced-motion: reduce) {
-    .section-content {
-      transition: none;
-    }
+  .section-chevron,
+  .section-content {
+    transition: none;
   }
+}
   .section-label {
     font-size: 0.7rem;
     text-transform: uppercase;
