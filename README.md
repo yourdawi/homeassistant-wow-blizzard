@@ -368,6 +368,7 @@ sections:
 | Option | Default | Description |
 | --- | --- | --- |
 | `device` | – | The character device. Required. The editor only lists World of Warcraft characters. |
+| `card_id`| - | Provide an optional, unique identifier for duplicated cards to prevent collapse/expand section states from being shared on loading/refersh. This is only needed if the cards have the exact same character and sections.
 | `sections` | `[overview, progress]` | The sections below the header, in this order. See the table below. |
 | `show_render` | `true` | Shows the character render in the background, or between the item slots of the equipment section. |
 
@@ -391,7 +392,7 @@ The header is always shown: portrait, name, title, level, race, class and spec i
 | `guild` | Crest, members, members at max level, your rank, guild master, founding date, guild achievements and the latest guild activity |
 | `hunter_pet` | The hunter's pets with level and the active one |
 
-A section the character has no data for is left out, also when it is in `sections`. Select a value to open the entity's history.
+A section the character has no data for is left out, also when it is in `sections`. Click a section heading to collapse or expand it. Select a value to open the entity's history.
 
 Cards from the first version with `show_stats`, `show_progress` and `show_equipment` keep working; the editor converts them to `sections` when you change them.
 

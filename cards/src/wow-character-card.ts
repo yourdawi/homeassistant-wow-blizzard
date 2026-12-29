@@ -25,6 +25,8 @@ export const CARD_TYPE = "wow-character-card";
 
 export interface CharacterCardConfig extends LovelaceCardConfig {
   device: string;
+  /** Optional explicit card ID to isolate collapse state for duplicate cards of the same character. */
+  card_id?: string;
   /** Sections in display order; see SECTIONS in data.ts */
   sections?: SectionId[];
   show_render?: boolean;
@@ -35,6 +37,49 @@ export interface CharacterCardConfig extends LovelaceCardConfig {
 }
 
 const LEGACY_KEYS = ["show_stats", "show_progress", "show_equipment"] as const;
+const COLLAPSED_STORAGE_PREFIX = "wow-character-card:collapsed:";
+const VALID_SECTION_IDS = new Set<string>(SECTION_IDS);
+
+function configFingerprint(config: Partial<CharacterCardConfig>): string {
+  const sections = configSections(config).join(",");
+  const renderFlag = config.show_render === false ? "0" : "1";
+  return `${sections}|r=${renderFlag}`;
+}
+
+function buildCollapsedStorageKey(config: Partial<CharacterCardConfig>): string {
+  const device = config.device?.trim() || "";
+  if (!device) return "";
+  const explicitCardId = typeof config.card_id === "string" ? config.card_id.trim() : "";
+  if (explicitCardId) return `${device}:id=${explicitCardId}`;
+  return `${device}:${configFingerprint(config)}`;
+}
+
+function readCollapsedSections(storageKey: string): Set<SectionId> {
+  if (!storageKey) return new Set();
+  try {
+    const raw = window.localStorage.getItem(`${COLLAPSED_STORAGE_PREFIX}${storageKey}`);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(parsed.filter((id): id is SectionId => typeof id === "string" && VALID_SECTION_IDS.has(id)));
+  } catch {
+    return new Set();
+  }
+}
+
+function writeCollapsedSections(storageKey: string, sections: Set<SectionId>): void {
+  if (!storageKey) return;
+  try {
+    const key = `${COLLAPSED_STORAGE_PREFIX}${storageKey}`;
+    if (sections.size === 0) {
+      window.localStorage.removeItem(key);
+      return;
+    }
+    window.localStorage.setItem(key, JSON.stringify([...sections]));
+  } catch {
+    // Ignore storage quota/access errors
+  }
+}
 
 /** The sections to draw, in order, from the config (or the options of the first version). */
 export function configSections(config: Partial<CharacterCardConfig>): SectionId[] {
@@ -48,6 +93,9 @@ export function configSections(config: Partial<CharacterCardConfig>): SectionId[
 }
 
 export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
+  private _collapsedSections = new Set<SectionId>();
+  private _collapsedStorageKey = "";
+
   // --- Card API --------------------------------------------------------------
 
   static getStubConfig(hass: HomeAssistant) {
@@ -87,11 +135,19 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
       throw new Error("sections must be a list, e.g. [overview, progress]");
     }
     super.setConfig(config);
+    const nextKey = buildCollapsedStorageKey(config);
+    if (nextKey !== this._collapsedStorageKey) {
+      this._collapsedStorageKey = nextKey;
+      this._collapsedSections = readCollapsedSections(nextKey);
+    }
   }
 
   getCardSize(): number {
     const sections = this._config ? configSections(this._config) : DEFAULT_SECTIONS;
-    return 3 + sections.reduce((size, id) => size + (id === "equipment" ? 7 : id === "overview" || id === "progress" ? 1 : 3), 0);
+    return 3 + sections.reduce((size, id) => {
+      if (this._collapsedSections.has(id)) return size;
+      return size + (id === "equipment" ? 7 : id === "overview" || id === "progress" ? 1 : 3);
+    }, 0);
   }
 
   protected watched(): HassEntityState[] {
@@ -126,10 +182,25 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
           : nothing}
         <div class="content">
           ${this._renderHeader(profile, entities)}
-          ${sections.map((id) => RENDERERS[id](ctx))}
+          ${sections.map((id) =>
+            RENDERERS[id]({
+              ...ctx,
+              sectionState: {
+                collapsed: this._collapsedSections.has(id),
+                toggle: () => this._toggleSection(id),
+              },
+            }),
+          )}
         </div>
       </ha-card>
     `;
+  }
+
+  private _toggleSection(id: SectionId) {
+    if (this._collapsedSections.has(id)) this._collapsedSections.delete(id);
+    else this._collapsedSections.add(id);
+    writeCollapsedSections(this._collapsedStorageKey, this._collapsedSections);
+    this.requestUpdate();
   }
 
   private _renderHeader(profile: Record<string, any>, entities: CharacterEntities) {
