@@ -465,6 +465,36 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
                 if b is not None
             ] or None
 
+            set_raw = item.get("set") or {}
+            set_info = None
+            if isinstance(set_raw, dict) and set_raw:
+              item_set = set_raw.get("item_set") or {}
+              set_id = _positive_int(item_set.get("id"))
+              equipped_ids = [
+                pid
+                for entry in (set_raw.get("items") or [])
+                if isinstance(entry, dict) and entry.get("is_equipped") is True
+                for pid in [_positive_int((entry.get("item") or {}).get("id"))]
+                if pid is not None
+              ]
+              effects = [
+                {
+                  "display_string": eff.get("display_string"),
+                  "required_count": _positive_int(eff.get("required_count")),
+                  "is_active": bool(eff.get("is_active")),
+                  }
+                for eff in (set_raw.get("effects") or [])
+                if isinstance(eff, dict) and eff.get("display_string")
+              ]
+              if set_id is not None or effects:
+                set_info = {
+                  "id": set_id,
+                  "name": item_set.get("name"),
+                  "display_string": set_raw.get("display_string"),
+                  "equipped_item_ids": equipped_ids,
+                  "effects": effects,
+                  }
+                
             items.append({
                 "slot": slot.get("name", slot_type.title()),
                 "slot_type": slot_type,
@@ -489,6 +519,8 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
                 # Transmogrified appearance, if any
                 "transmog": transmog_item.get("name") if transmog_id is not None else None,
                 "transmog_id": transmog_id,
+                # Record set info, including which pieces are eqiupped
+                "set_equipped_pieces": set_info.get("equipped_ids"),
             })
         return items
 
