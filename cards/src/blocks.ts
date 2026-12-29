@@ -201,6 +201,7 @@ export const blockStyles = css`
     overflow: hidden;
   }
   .section-content-inner {
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: var(--section-gap, 12px);
