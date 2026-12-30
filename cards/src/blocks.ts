@@ -508,13 +508,13 @@ export const blockStyles = css`
     grid-template-columns: auto 1fr auto;
     gap: 6px 10px;
   }
+  
   .slots {
     display: flex;
     flex-direction: column;
     gap: 6px;
     overflow: visible;
   }
-  
   
   /* Renders have wide empty margins; crop them so the figure fills the column */
   .figure {
@@ -525,6 +525,7 @@ export const blockStyles = css`
     border-radius: 6px;
     mask-image: radial-gradient(75% 85% at 50% 45%, #000 55%, transparent 100%);
   }
+  
   .weapons {
     grid-column: 1 / -1;
     display: flex;
@@ -532,6 +533,7 @@ export const blockStyles = css`
     gap: 6px;
     overflow: visible;
   }
+  
   .slot {
     position: relative;
     width: 40px;
@@ -543,44 +545,19 @@ export const blockStyles = css`
     isolation: isolate;
     overflow: visible;
   }
-  .slot-tooltip {
-    display: none;
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    bottom: calc(100% + 6px);
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: min(240px, 75vw);
-    padding: 6px 8px;
-    border: 1px solid var(--wow-gold-dim);
-    border-radius: 4px;
-    background: var(--wow-panel);
-    color: var(--wow-text);
-    box-shadow: 0 2px 8px #000;
-    font-size: 0.8rem;
-    line-height: 1.4;
-    white-space: pre-line;
-    pointer-events: none;
+  
+  /* Lift the active slot above sibling slots, .figure, and .weapons */
+  .slot:hover,
+  .slot:focus-within {
+    z-index: 100;
   }
-  .slot:hover .slot-tooltip,
-  .slot:focus .slot-tooltip {
-    display: block;
-  }
-  .paperdoll > .slots:first-child .slot-tooltip {
-    left: 0;
-    transform: none;
-  }
-  .paperdoll > .slots:nth-of-type(3) .slot-tooltip {
-    right: 0;
-    left: auto;
-    transform: none;
-  }
+  
   .slot.empty {
     border-color: rgba(255, 255, 255, 0.08);
     background: rgba(0, 0, 0, 0.35);
     box-shadow: none;
   }
+  
   .slot img {
     width: 100%;
     height: 100%;
@@ -588,6 +565,7 @@ export const blockStyles = css`
     overflow: hidden;
     border-radius: 2px;
   }
+  
   .slot-ilvl {
     position: absolute;
     right: 1px;
@@ -597,6 +575,7 @@ export const blockStyles = css`
     color: #fff;
     text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
   }
+  
   /* Gem pips: diamonds centered on the right border */
   .slot-pips {
     position: absolute;
@@ -721,36 +700,44 @@ export const blockStyles = css`
   }
   
   @media (prefers-reduced-motion: reduce) {
-  .slot.enchanted::before,
-  .slot.enchanted::after {
-    animation: none;
-  } 
-}
-  .wow-tooltip {
-  display: none;
-  position: absolute;
-  z-index: 9999;
-  top: 0;
-  left: calc(100% + 10px);
-  box-sizing: border-box;
-  width: max-content;
-  min-width: 240px;
-  max-width: min(340px, calc(100vw - 32px));
-  padding: 10px 12px;
-  border: 1px solid #3b3f66;
-  border-radius: 4px;
-  background: rgba(10, 12, 28, 0.98);
-  box-shadow: 0 0 0 1px #05060d, 0 12px 30px rgba(0, 0, 0, 0.85);
-  color: #f3f4f6;
-  font-size: 13px;
-  line-height: 1.35;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-align: left;
-  pointer-events: none;
-}
+    .slot.enchanted::before,
+    .slot.enchanted::after {
+      animation: none;
+    }
+  }
   
-  /* Right column: flip to the left so it doesn't clip off the card */
+  /* Detailed Blizzard-style tooltip */
+  .wow-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: calc(100% + 10px);
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 220px;
+    max-width: min(320px, calc(100vw - 48px));
+    padding: 10px 12px;
+    border: 1px solid #3b3f66;
+    border-radius: 4px;
+    background: rgba(10, 12, 28, 0.98);
+    box-shadow: 0 0 0 1px #05060d, 0 12px 30px rgba(0, 0, 0, 0.85);
+    color: #f3f4f6;
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    pointer-events: none;
+  }
+  
+  /* Left column: open inward (right) so it stays inside the card */
+  .paperdoll > .slots:first-child .wow-tooltip {
+    left: calc(100% + 10px);
+    right: auto;
+  }
+  
+  /* Right column: open inward (left) so it stays inside the card */
   .paperdoll > .slots:nth-of-type(3) .wow-tooltip {
     left: auto;
     right: calc(100% + 10px);
@@ -767,7 +754,6 @@ export const blockStyles = css`
   .slot:hover .wow-tooltip,
   .slot:focus-within .wow-tooltip {
     display: block;
-    z-index: 50;
   }
   
   .wow-tooltip .tt-title {
@@ -791,39 +777,13 @@ export const blockStyles = css`
     height: 6px;
   }
   
-  .wow-tooltip .tt-gold {
-    color: #ffd100;
-  }
-  
-  .wow-tooltip .tt-green {
-    color: #1eff00;
-  }
-  
-  .wow-tooltip .tt-ench {
-    color: #1eff00;
-    margin-top: 6px;
-  }
-  
-  .wow-tooltip .tt-socket {
-    color: #e5e7eb;
-    margin-top: 4px;
-  }
-  
-  .wow-tooltip .tt-transmog {
-    color: #e0aaff;
-    white-space: pre-line;
-    margin: 2px 0;
-  }
-  
-  .wow-tooltip .tt-set-equipped {
-    color: #d8b4fe;
-    padding-left: 10px;
-  }
-  
-  .wow-tooltip .tt-muted {
-    color: #8b8fa3;
-    padding-left: 10px;
-  }
+  .wow-tooltip .tt-gold { color: #ffd100; }
+  .wow-tooltip .tt-green { color: #1eff00; }
+  .wow-tooltip .tt-ench { color: #1eff00; margin-top: 6px; }
+  .wow-tooltip .tt-socket { color: #e5e7eb; margin-top: 4px; }
+  .wow-tooltip .tt-transmog { color: #e0aaff; white-space: pre-line; margin: 2px 0; }
+  .wow-tooltip .tt-set-equipped { color: #d8b4fe; padding-left: 10px; }
+  .wow-tooltip .tt-muted { color: #8b8fa3; padding-left: 10px; }
   
   .wow-tooltip .tt-sell {
     display: flex;
@@ -833,18 +793,10 @@ export const blockStyles = css`
   }
   
   .wow-tooltip .coin-g,
-  .wow-tooltip .dot-g {
-    color: #ffd100;
-  }
-  
+  .wow-tooltip .dot-g { color: #ffd100; }
   .wow-tooltip .coin-s,
-  .wow-tooltip .dot-s {
-    color: #c7c7cf;
-  }
-  
+  .wow-tooltip .dot-s { color: #c7c7cf; }
   .wow-tooltip .coin-c,
-  .wow-tooltip .dot-c {
-    color: #ed7d31;
-  }
+  .wow-tooltip .dot-c { color: #ed7d31; }
 
 `;
