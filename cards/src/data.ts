@@ -186,6 +186,8 @@ export interface EquippedItem {
   classes_display?: string | null;
   set_info?: ItemSetInfo | null;
   sell_price?: ItemSellPrice | null;
+  description?: string | null;
+  spells?: ItemSpell[] | null;
 }
 
 /** Paper doll layout: left column, right column, weapons below. */

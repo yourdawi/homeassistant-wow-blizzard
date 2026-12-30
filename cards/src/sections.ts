@@ -272,10 +272,11 @@ function renderClassesLine(classesDisplay?: string | null): TemplateResult | typ
 export function renderItemTooltip(item: EquippedItem): TemplateResult {
   const stats = item.stats_detail ?? [];
   const sockets = item.sockets ?? [];
+  const spells = item.spells ?? [];
   const setInfo = item.set_info;
   const sell = item.sell_price;
   const hasFooterMeta = Boolean(item.durability || item.classes_display || item.required_level);
-
+  const spells = item.spells ?? [];
   return html`
     <div class="wow-tooltip">
       <div class="tt-title" style=${styleMap({ color: item.quality_color || "#ffffff" })}>
@@ -332,6 +333,20 @@ export function renderItemTooltip(item: EquippedItem): TemplateResult {
         return html`<div class="tt-socket">◇ ${gemName}${bonus}</div>`;
       })}
 
+      ${spells.length
+        ? html`
+            <div class="tt-section tt-spells">
+              ${spells.map(
+                (sp) => html`
+                  <div class="tt-spell">
+                    ${sp.description ?? sp.name ?? ""}
+                  </div>
+                `,
+              )}
+            </div>
+          `
+        : nothing}
+        
       ${hasFooterMeta
         ? html`
             <div class="tt-section">
@@ -379,6 +394,10 @@ export function renderItemTooltip(item: EquippedItem): TemplateResult {
           `
         : nothing}
 
+      ${item.description
+        ? html`<div class="tt-section tt-flavor">"${item.description}"</div>`
+        : nothing}
+        
       ${sell
         ? html`
             <div class="tt-section tt-sell">
