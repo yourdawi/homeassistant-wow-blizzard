@@ -247,7 +247,7 @@ function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotEf
 
   return html`
     <div
-      class="slot"
+      class=${slotClasses}
       style="--quality: ${item.quality_color || "#333"}"
       role="img"
       aria-label=${tooltip}
