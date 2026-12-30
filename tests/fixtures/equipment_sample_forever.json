@@ -1,0 +1,431 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://eu.api.blizzard.com/profile/wow/character/foreverdruid-dummy/equipment?namespace=profile-forever-eu"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://eu.api.blizzard.com/profile/wow/character/foreverdruid-dummy?namespace=profile-forever-eu"
+    },
+    "name": "ForeverDruid",
+    "id": 23631562,
+    "surname": "Dummy",
+    "slug": "foreverdruid-dummy"
+  },
+  "equipped_items": [
+    {
+      "item": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/9429?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 9429
+      },
+      "slot": {
+        "type": "HEAD",
+        "name": "Head"
+      },
+      "quantity": 1,
+      "context": 1,
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "name": "Miner's Hat of the Deep",
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/9429?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 9429
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Cloth",
+        "id": 1
+      },
+      "inventory_type": {
+        "type": "HEAD",
+        "name": "Head"
+      },
+      "binding": {
+        "type": "ON_EQUIP",
+        "name": "Binds when equipped"
+      },
+      "armor": {
+        "value": 52,
+        "display": {
+          "display_string": "52 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 17,
+          "display": {
+            "display_string": "+17 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 7,
+          "display": {
+            "display_string": "+7 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "SPELL_POWER",
+            "name": "Spell Power"
+          },
+          "value": 12,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+12 Spell Power",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "EXTRA_ARMOR",
+            "name": "Bonus Armor"
+          },
+          "value": 40,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+40 Bonus Armor",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 5401,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "0",
+          "silver": "54",
+          "copper": "1"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 39,
+          "display_string": "Requires Level 39"
+        }
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/279391?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Taurajo Headband",
+          "id": 279391
+        },
+        "display_string": "Transmogrified to:\nTaurajo Headband",
+        "item_modified_appearance_id": 311073
+      },
+      "durability": {
+        "value": 34,
+        "display_string": "Durability 34 / 50"
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/272074?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 272074
+      },
+      "slot": {
+        "type": "NECK",
+        "name": "Neck"
+      },
+      "quantity": 1,
+      "context": 14,
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "name": "Darkspear Warding Pendant",
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/272074?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 272074
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "NECK",
+        "name": "Neck"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 7,
+          "display": {
+            "display_string": "+7 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 11,
+          "display": {
+            "display_string": "+11 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 6807,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "0",
+          "silver": "68",
+          "copper": "7"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 38,
+          "display_string": "Requires Level 38"
+        },
+        "reputation": {
+          "faction": {
+            "key": {
+              "href": "https://eu.api.blizzard.com/data/wow/reputation-faction/2798?namespace=static-1.60.1_70399-forever-eu"
+            },
+            "name": "Darkspear Raiders",
+            "id": 2798
+          },
+          "min_reputation_level": 5,
+          "display_string": "Requires Darkspear Raiders - Honored"
+        }
+      },
+      "is_subclass_hidden": true
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/287001?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 287001
+      },
+      "slot": {
+        "type": "SHOULDER",
+        "name": "Shoulders"
+      },
+      "quantity": 1,
+      "context": 1,
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "name": "Waterlogged Shoulderpads",
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/287001?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 287001
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "SHOULDER",
+        "name": "Shoulder"
+      },
+      "binding": {
+        "type": "ON_EQUIP",
+        "name": "Binds when equipped"
+      },
+      "armor": {
+        "value": 93,
+        "display": {
+          "display_string": "93 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 8,
+          "display": {
+            "display_string": "+8 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 12,
+          "display": {
+            "display_string": "+12 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HIT_RATING",
+            "name": "Hit"
+          },
+          "value": 5,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+5 Hit",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 5338,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "0",
+          "silver": "53",
+          "copper": "38"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 36,
+          "display_string": "Requires Level 36"
+        }
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/279181?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Veteran Adventurer's Shoulderpads",
+          "id": 279181
+        },
+        "display_string": "Transmogrified to:\nVeteran Adventurer's Shoulderpads\nVeteran Adventurer's Shoulderpads",
+        "item_modified_appearance_id": 310905,
+        "second_item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/279181?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Veteran Adventurer's Shoulderpads",
+          "id": 279181
+        },
+        "second_item_modified_appearance_id": 310905
+      },
+      "durability": {
+        "value": 52,
+        "display_string": "Durability 52 / 60"
+      }
+    }
+  ]
+}

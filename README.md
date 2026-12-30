@@ -370,6 +370,7 @@ sections:
 | `card_id` | – | Provide an optional, unique identifier for duplicated cards to prevent collapse/expand section states from being shared on loading/refresh. This is only needed if the cards have the exact same character and sections. |
 | `sections` | `[overview, progress]` | The sections below the header, in this order. See the table below. |
 | `show_render` | `true` | Shows the character render in the background, or between the item slots of the equipment section. |
+| `show_slot_effects` | `true` | Show socket/gems, transmog indicator, and enchantment glint animation on gear slots. |
 
 The header is always shown: portrait, name, title, level, race, class and spec in class color, guild, realm and item level.
 

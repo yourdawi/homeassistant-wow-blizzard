@@ -1,0 +1,884 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/raden/classicwarlockdummy/equipment?namespace=profile-classic-us"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/raden/classicwarlockdummy?namespace=profile-classic-us"
+    },
+    "name": "Classic Warlock Dummy",
+    "id": 100173443,
+    "realm": {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/realm/6361?namespace=dynamic-classic-us"
+      },
+      "name": "Ra-den",
+      "id": 6361,
+      "slug": "raden"
+    }
+  },
+  "equipped_items": [
+    
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/100413?namespace=static-5.5.4_67732-classic-us"
+        },
+        "id": 100413
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: +200 Intellect and +100 Critical Strike",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/87559?namespace=static-5.5.4_67732-classic-us"
+            },
+            "name": "Greater Crane Wing Inscription",
+            "id": 87559
+          },
+          "enchantment_id": 4806,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        },
+        {
+          "display_string": "+160 Spirit and +160 Critical Strike",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/76640?namespace=static-5.5.4_67732-classic-us"
+            },
+            "name": "Misty Wild Jade",
+            "id": 76640
+          },
+          "enchantment_id": 4591,
+          "enchantment_slot": {
+            "id": 2
+          }
+        },
+        {
+          "display_string": "+60 Intellect",
+          "enchantment_id": 4831,
+          "enchantment_slot": {
+            "id": 5
+          }
+        }
+      ],
+      "slot": {
+        "type": "SHOULDER",
+        "name": "Shoulders"
+      },
+      "quantity": 1,
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Grievous Gladiator's Mooncloth Mantle",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/100413?namespace=static-5.5.4_67732-classic-us"
+        },
+        "id": 100413
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-5.5.4_67732-classic-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-5.5.4_67732-classic-us"
+        },
+        "name": "Cloth",
+        "id": 1
+      },
+      "inventory_type": {
+        "type": "SHOULDER",
+        "name": "Shoulder"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 1855,
+        "display": {
+          "display_string": "1,855 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1736,
+          "display": {
+            "display_string": "+1,736 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 1078,
+          "display": {
+            "display_string": "+1,078 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "SPIRIT",
+            "name": "Spirit"
+          },
+          "value": 692,
+          "display": {
+            "display_string": "+692 Spirit",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 772,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "Equip: Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "PVP_POWER",
+            "name": "PvP Power"
+          },
+          "value": 462,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "Equip: PvP Power",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 316897,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "31",
+          "silver": "68",
+          "copper": "97"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/5?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Priest",
+              "id": 5
+            }
+          ],
+          "display_string": "Classes: Priest"
+        },
+        "faction": {
+          "value": {
+            "type": "ALLIANCE",
+            "name": "Alliance"
+          },
+          "display_string": "Alliance Only"
+        }
+      },
+      "set": {
+        "item_set": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item-set/1112?namespace=static-5.5.4_67732-classic-us"
+          },
+          "name": "Gladiator's Investiture",
+          "id": 1112
+        },
+        "items": [
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/88221?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Gladiator's Mooncloth Gloves",
+              "id": 88221
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/100407?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Grievous Gladiator's Mooncloth Helm",
+              "id": 100407
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/100409?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Grievous Gladiator's Mooncloth Leggings",
+              "id": 100409
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/100411?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Grievous Gladiator's Mooncloth Robe",
+              "id": 100411
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/100413?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Grievous Gladiator's Mooncloth Mantle",
+              "id": 100413
+            },
+            "is_equipped": true
+          }
+        ],
+        "effects": [
+          {
+            "display_string": "Set: Increases PvP power by 500.",
+            "required_count": 2,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: When you cast Prayer of Mending, the initial target is blessed with a Holy Spark increasing the healing done by your next Flash Heal, Greater Heal or Holy Word: Serenity by 50% for 10 sec.",
+            "required_count": 2,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: Increases PvP Power by 1,000.",
+            "required_count": 4,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: Reduces the cooldown of your Chakra to 5 sec. During Spirit Shell, the mana cost of your Flash Heal is reduced by 50%.",
+            "required_count": 4,
+            "is_active": true
+          }
+        ],
+        "display_string": "Gladiator's Investiture (4/5)"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/265172?namespace=static-5.5.4_67732-classic-us"
+          },
+          "name": "Obsidian Pauldrons of the Light",
+          "id": 265172
+        },
+        "display_string": "Transmogrified to:\nObsidian Pauldrons of the Light\nObsidian Pauldrons of the Light",
+        "item_modified_appearance_id": 303676,
+        "second_item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/265172?namespace=static-5.5.4_67732-classic-us"
+          },
+          "name": "Obsidian Pauldrons of the Light",
+          "id": 265172
+        },
+        "second_item_modified_appearance_id": 303676
+      },
+      "durability": {
+        "value": 88,
+        "display_string": "Durability 88 / 100"
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/100219?namespace=static-5.5.4_67732-classic-us"
+        },
+        "id": 100219
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: +180 Intellect",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/74703?namespace=static-5.5.4_67732-classic-us"
+            },
+            "name": "Enchant Bracer - Super Intellect",
+            "id": 74703
+          },
+          "enchantment_id": 4414,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "WRIST",
+        "name": "Wrist"
+      },
+      "quantity": 1,
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Grievous Gladiator's Cuffs of Meditation",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/100219?namespace=static-5.5.4_67732-classic-us"
+        },
+        "id": 100219
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-5.5.4_67732-classic-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-5.5.4_67732-classic-us"
+        },
+        "name": "Cloth",
+        "id": 1
+      },
+      "inventory_type": {
+        "type": "WRIST",
+        "name": "Wrist"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 1082,
+        "display": {
+          "display_string": "1,082 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1302,
+          "display": {
+            "display_string": "+1,302 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 868,
+          "display": {
+            "display_string": "+868 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "SPIRIT",
+            "name": "Spirit"
+          },
+          "value": 621,
+          "display": {
+            "display_string": "+621 Spirit",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Increases your critical strike by %s."
+          },
+          "value": 508,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "Equip: Increases your critical strike by 508.",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "PVP_POWER",
+            "name": "PvP Power"
+          },
+          "value": 347,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "Equip: PvP Power",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 226586,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "22",
+          "silver": "65",
+          "copper": "86"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/5?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Priest",
+              "id": 5
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/8?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Mage",
+              "id": 8
+            },
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/9?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Warlock",
+              "id": 9
+            }
+          ],
+          "display_string": "Classes: Priest, Mage, Warlock"
+        },
+        "faction": {
+          "value": {
+            "type": "ALLIANCE",
+            "name": "Alliance"
+          },
+          "display_string": "Alliance Only"
+        }
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/168665?namespace=static-5.5.4_67732-classic-us"
+          },
+          "name": "Hidden Bracers",
+          "id": 168665
+        },
+        "display_string": "Transmogrified to:\nHidden Bracers",
+        "item_modified_appearance_id": 104604
+      },
+      "durability": {
+        "value": 50,
+        "display_string": "Durability 50 / 60"
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/100415?namespace=static-5.5.4_67732-classic-us"
+        },
+        "id": 100415
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: +170 Haste",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/74719?namespace=static-5.5.4_67732-classic-us"
+            },
+            "name": "Enchant Gloves - Greater Haste",
+            "id": 74719
+          },
+          "enchantment_id": 4430,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        },
+        {
+          "display_string": "+320 Spirit",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/76638?namespace=static-5.5.4_67732-classic-us"
+            },
+            "name": "Sparkling River's Heart",
+            "id": 76638
+          },
+          "enchantment_id": 4589,
+          "enchantment_slot": {
+            "id": 2
+          }
+        },
+        {
+          "display_string": "+60 Intellect",
+          "enchantment_id": 4831,
+          "enchantment_slot": {
+            "id": 5
+          }
+        }
+      ],
+      "slot": {
+        "type": "HANDS",
+        "name": "Hands"
+      },
+      "quantity": 1,
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Grievous Gladiator's Satin Gloves",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/100415?namespace=static-5.5.4_67732-classic-us"
+        },
+        "id": 100415
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-5.5.4_67732-classic-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-5.5.4_67732-classic-us"
+        },
+        "name": "Cloth",
+        "id": 1
+      },
+      "inventory_type": {
+        "type": "HAND",
+        "name": "Hands"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 1546,
+        "display": {
+          "display_string": "1,546 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1736,
+          "display": {
+            "display_string": "+1,736 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 1078,
+          "display": {
+            "display_string": "+1,078 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "SPIRIT",
+            "name": "Spirit"
+          },
+          "value": 692,
+          "display": {
+            "display_string": "+692 Spirit",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Increases your critical strike by %s."
+          },
+          "value": 772,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "Equip: Increases your critical strike by 772.",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "PVP_POWER",
+            "name": "PvP Power"
+          },
+          "value": 462,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "Equip: PvP Power",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/44297?namespace=static-5.5.4_67732-classic-us"
+            },
+            "name": "Improved Psychic Scream",
+            "id": 44297
+          },
+          "description": "Equip: Reduces the cooldown of your Psychic Scream ability by 3 sec."
+        }
+      ],
+      "sell_price": {
+        "value": 228218,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "22",
+          "silver": "82",
+          "copper": "18"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/5?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Priest",
+              "id": 5
+            }
+          ],
+          "display_string": "Classes: Priest"
+        },
+        "faction": {
+          "value": {
+            "type": "ALLIANCE",
+            "name": "Alliance"
+          },
+          "display_string": "Alliance Only"
+        }
+      },
+      "set": {
+        "item_set": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item-set/1146?namespace=static-5.5.4_67732-classic-us"
+          },
+          "name": "Gladiator's Raiment",
+          "id": 1146
+        },
+        "items": [
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/100415?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Grievous Gladiator's Satin Gloves",
+              "id": 100415
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/88242?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Gladiator's Satin Hood",
+              "id": 88242
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/88243?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Gladiator's Satin Leggings",
+              "id": 88243
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/88245?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Gladiator's Satin Robe",
+              "id": 88245
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/88244?namespace=static-5.5.4_67732-classic-us"
+              },
+              "name": "Gladiator's Satin Mantle",
+              "id": 88244
+            }
+          }
+        ],
+        "effects": [
+          {
+            "display_string": "(2) Set: Increases your movement speed by 60% for 5 sec after you use Dispersion.",
+            "required_count": 2
+          },
+          {
+            "display_string": "(2) Set: Increases PvP power by 500.",
+            "required_count": 2
+          },
+          {
+            "display_string": "(4) Set: Increases PvP Power by 1,000.",
+            "required_count": 4
+          },
+          {
+            "display_string": "(4) Set: When your Vampiric Touch is dispelled, the dispeller is instantly feared in horror for 3 sec.",
+            "required_count": 4
+          }
+        ],
+        "display_string": "Gladiator's Raiment (1/5)"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/265169?namespace=static-5.5.4_67732-classic-us"
+          },
+          "name": "Obsidian Hands of the Light",
+          "id": 265169
+        },
+        "display_string": "Transmogrified to:\nObsidian Hands of the Light",
+        "item_modified_appearance_id": 303673
+      },
+      "durability": {
+        "value": 56,
+        "display_string": "Durability 56 / 60"
+      }
+    }
+  ]
+}

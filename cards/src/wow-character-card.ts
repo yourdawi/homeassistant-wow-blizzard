@@ -34,6 +34,8 @@ export interface CharacterCardConfig extends LovelaceCardConfig {
   show_stats?: boolean;
   show_progress?: boolean;
   show_equipment?: boolean;
+  show_slot_badges?: boolean;
+  show_enchant_glint?: boolean;
 }
 
 const LEGACY_KEYS = ["show_stats", "show_progress", "show_equipment"] as const;
@@ -110,11 +112,15 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         deviceField("device", CHARACTER_MODEL),
         listField("sections", available.map((id) => ({ value: id, label: t(`section_${id}` as StringKey) }))),
         { name: "show_render", selector: { boolean: {} } },
+        { name: "show_slot_badges", selector: { boolean: {} } },
+        { name: "show_enchant_glint", selector: { boolean: {} } },
       ],
       data: {
         device: config.device || undefined,
         sections: configSections(config).filter((id) => available.includes(id)),
         show_render: config.show_render !== false,
+        show_slot_badges: config.show_slot_badges !== false,
+        show_enchant_glint: config.show_enchant_glint === true,
       },
     };
   }
@@ -127,6 +133,10 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     for (const key of LEGACY_KEYS) delete next[key];
     if (value.show_render) delete next.show_render;
     else next.show_render = false;
+    if (value.show_slot_badges) delete next.show_slot_badges;
+    else next.show_slot_badges = false;
+    if (value.show_enchant_glint === true) next.show_enchant_glint = true;
+    else delete next.show_enchant_glint;
     return next;
   }
 
@@ -172,8 +182,10 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     const sections = configSections(this._config).filter((id) => available.includes(id));
     const faction = factionOf(profile.faction_type);
     const classColor = profile.class_color || "var(--wow-gold)";
+    const showSlotBadges = this._config.show_slot_badges !== false;
+    const showEnchantGlint = this._config.show_enchant_glint === true;
     const render = this._config.show_render !== false ? profile.full_body_url || profile.avatar_url : undefined;
-    const ctx: SectionContext = { ...this.blockContext(entities), profile, render };
+    const ctx: SectionContext = { ...this.blockContext(entities), profile, render, showSlotBadges, showEnchantGlint };
 
     return html`
       <ha-card class=${faction} style="--class-color: ${classColor}">

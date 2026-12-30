@@ -108,6 +108,13 @@ export function factionOf(type: unknown): Faction {
   return value === "alliance" || value === "horde" ? value : "neutral";
 }
 
+export interface ItemSocket {
+  socket_type?: string | null;
+  item_id?: number | null;
+  name?: string | null;
+  display_string?: string | null;
+}
+
 export interface EquippedItem {
   slot: string;
   slot_type: string;
@@ -117,6 +124,12 @@ export interface EquippedItem {
   quality_color: string;
   icon?: string | null;
   transmog?: string | null;
+  // extend interface for fancy slots
+  has_enchant?: boolean;
+  sockets?: ItemSocket[];
+  socket_count?: number;
+  gem_count?: number;
+  has_empty_socket?: boolean;
 }
 
 /** Paper doll layout: left column, right column, weapons below. */
