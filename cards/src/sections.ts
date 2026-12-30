@@ -17,7 +17,8 @@ import type { StringKey } from "./i18n";
 export interface SectionContext extends BlockContext {
   profile: Record<string, any>;
   render?: string;
-  showSlotEffects?: boolean;
+  showSlotBadges?: boolean;
+  showEnchantGlint?: boolean;
 }
 
 type Renderer = (ctx: SectionContext) => TemplateResult | typeof nothing;
@@ -199,7 +200,7 @@ function renderSocketPips(badges: SlotBadgeState) {
 }
 
 /** Render compact corner badges (transmog indicator; sockets use right-edge pips). */
-function renderSlotBadges(badges: SlotBadgeState) {
+function renderTransmogBadge(badges: SlotBadgeState) {
   if (!badges.hasTransmog) return nothing;
 
   return html`
@@ -225,12 +226,12 @@ function enchantPhaseBucket(item: EquippedItem): number {
   return Math.abs(hash) % ENCHANT_PHASE_COUNT;
 }
 
-function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotEffects = true) {
+function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotBadges = true, showEnchantGlint = false) {
   if (!item) return html`<div class="slot empty"></div>`;
 
   const level = item.item_level || undefined;
   const rawBadges = slotBadgeState(item);
-  const badges: SlotBadgeState = showSlotEffects
+  const badges: SlotBadgeState = showSlotBadges
     ? rawBadges
     : {
         ...rawBadges,
@@ -240,7 +241,8 @@ function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotEf
         hasEnchant: false,
         hasTransmog: false,
       };
-  const slotClasses = badges.hasEnchant
+  const hasEnchantGlint = Boolean(rawBadges.hasEnchant && showEnchantGlint);
+  const slotClasses = hasEnchantGlint
     ? `slot enchanted enchant-p${enchantPhaseBucket(item)}`
     : "slot";
   const tooltip = buildSlotTooltip(item, level, rawBadges, t);
@@ -255,8 +257,8 @@ function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotEf
       @touchstart=${(event: TouchEvent) => (event.currentTarget as HTMLElement).focus()}
     >
       ${item.icon ? html`<img src=${item.icon} alt=${item.name} loading="lazy" />` : nothing}
-      ${showSlotEffects ? renderSlotBadges(badges) : nothing}
-      ${showSlotEffects ? renderSocketPips(badges) : nothing}
+      ${showSlotBadges ? renderTransmogBadge(badges) : nothing}
+      ${showSlotBadges ? renderSocketPips(badges) : nothing}
       ${level ? html`<span class="slot-ilvl">${level}</span>` : nothing}
       <span class="slot-tooltip" aria-hidden="true">${tooltip}</span>
     </div>
@@ -269,15 +271,16 @@ const equipment: Renderer = (ctx) => {
   const bySlot = new Map(items.map((item) => [item.slot_type, item]));
   const weapons = SLOTS_WEAPONS.filter((s) => bySlot.has(s) || s !== "RANGED");
 
-  const showSlotEffects = ctx.showSlotEffects !== false;
+  const showSlotBadges = ctx.showSlotBadges !== false;
+  const showEnchantGlint = ctx.showEnchantGlint === true;
   return section(
     ctx,
     "section_equipment",
     html`<div class="paperdoll">
-      <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s), ctx.t, showSlotEffects))}</div>
+      <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint))}</div>
       <div class="figure" style=${ctx.render ? `background-image: ${cssUrl(ctx.render)}` : ""}></div>
-      <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), ctx.t, showSlotEffects))}</div>
-      <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), ctx.t, showSlotEffects))}</div>
+      <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint))}</div>
+      <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint))}</div>
     </div>`,
   );
 };
