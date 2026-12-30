@@ -115,6 +115,12 @@ export interface ItemSocket {
   display_string?: string | null;
 }
 
+export interface ItemSpell {
+  id?: number | null;
+  name?: string | null;
+  description?: string | null;
+}
+
 export interface ItemStatDetail {
   name: string;
   label: string;
