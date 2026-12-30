@@ -276,7 +276,6 @@ export function renderItemTooltip(item: EquippedItem): TemplateResult {
   const setInfo = item.set_info;
   const sell = item.sell_price;
   const hasFooterMeta = Boolean(item.durability || item.classes_display || item.required_level);
-  const spells = item.spells ?? [];
   return html`
     <div class="wow-tooltip">
       <div class="tt-title" style=${styleMap({ color: item.quality_color || "#ffffff" })}>
