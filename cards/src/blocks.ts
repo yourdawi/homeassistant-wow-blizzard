@@ -772,6 +772,8 @@ export const blockStyles = css`
     transform: translateX(-50%);
   }
   
+  .slot:hover .slot-tooltip,
+  .slot:focus-within .slot-tooltip,
   .slot:hover .wow-tooltip,
   .slot:focus-within .wow-tooltip {
     display: block;
