@@ -115,21 +115,77 @@ export interface ItemSocket {
   display_string?: string | null;
 }
 
+export interface ItemStatDetail {
+  name: string;
+  label: string;
+  color: string;
+  is_negated: boolean;
+  is_equip_bonus: boolean;
+}
+
+export interface ItemNameDescription {
+  text: string | null;
+  color: string;
+}
+
+export interface ItemSetEntry {
+  name: string | null;
+  is_equipped: boolean;
+}
+
+export interface ItemSetEffect {
+  required_count?: number | null;
+  text: string;
+  is_active: boolean;
+}
+
+export interface ItemSetInfo {
+  display_string?: string | null;
+  items: ItemSetEntry[];
+  effects: ItemSetEffect[];
+}
+
+export interface ItemSellPrice {
+  header: string;
+  gold: string;
+  silver: string;
+  copper: string;
+}
+
 export interface EquippedItem {
   slot: string;
   slot_type: string;
   name: string;
+  item_id?: number | null;
+  media_id?: number | null;
   item_level: number | null;
+  level_display?: string | null;
   quality: string;
   quality_color: string;
   icon?: string | null;
   transmog?: string | null;
+  transmog_id?: number | null;
   // extend interface for fancy slots
+  enchantment_id?: number | null;
   has_enchant?: boolean;
   sockets?: ItemSocket[];
   socket_count?: number;
   gem_count?: number;
   has_empty_socket?: boolean;
+  // extend interface for detailed tooltip
+  stats?: Record<string, number>;
+  stats_detail?: ItemStatDetail[];
+  subclass?: string | null;
+  binding?: string | null;
+  name_description?: ItemNameDescription | null;
+  armor_display?: string | null;
+  enchantment_display?: string | null;
+  transmog_display?: string | null;
+  durability?: string | null;
+  required_level?: string | null;
+  classes_display?: string | null;
+  set_info?: ItemSetInfo | null;
+  sell_price?: ItemSellPrice | null;
 }
 
 /** Paper doll layout: left column, right column, weapons below. */

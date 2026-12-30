@@ -405,82 +405,201 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
 
         def _positive_int(value: Any) -> Optional[int]:
             return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+        import re
+
+        _ATLAS_TAG_RE = re.compile(r"\|A:[^|]+(?::[^|]+)*\|a")
+        
+        
+        def _clean_wow_text(value: Any) -> Optional[str]:
+            if not isinstance(value, str):
+                return None
+            cleaned = _ATLAS_TAG_RE.sub("", value).replace("|r", "").strip()
+            return cleaned or None
+        
+        
+        def _rgba_to_hex(color: Any, fallback: str = "#FFFFFF") -> str:
+            if not isinstance(color, dict):
+                return fallback
+            r = _positive_int(color.get("r"))
+            g = _positive_int(color.get("g"))
+            b = _positive_int(color.get("b"))
+            # Allow 0 explicitly since _positive_int rejects 0
+            vals = []
+            for ch, fb in (("r", fallback), ("g", fallback), ("b", fallback)):
+                v = color.get(ch)
+                if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255:
+                    vals.append(v)
+                else:
+                    return fallback
+            return f"#{vals[0]:02X}{vals[1]:02X}{vals[2]:02X}"
 
         items = []
         for item in (equipment or {}).get("equipped_items") or []:
-            if not isinstance(item, dict):
-                continue
-            slot = item.get("slot") or {}
-            quality = item.get("quality") or {}
-            slot_type = slot.get("type", "UNKNOWN")
-            quality_type = (quality.get("type") or "").upper()
-
-            stats = {}
-            for stat in item.get("stats") or []:
-                if isinstance(stat, dict):
-                    stat_type = (stat.get("type") or {}).get("name") or (stat.get("type") or {}).get("type")
-                    if stat_type:
-                        stats[stat_type] = stat.get("value", 0)
-
-            enchantment_id = None
-            for ench in item.get("enchantments") or []:
-                if not isinstance(ench, dict):
-                    continue
-                ench_slot = ench.get("enchantment_slot") or {}
-                ench_slot_type = (ench_slot.get("type") or "").upper()
-                if ench_slot_type == "PERMANENT" or ench_slot.get("id") == 0:
-                    candidate = _positive_int(ench.get("enchantment_id"))
-                    if candidate is not None:
-                        enchantment_id = candidate
-                        break
-
-            sockets = []
-            gem_count = 0
-            for sock in item.get("sockets") or []:
-                if not isinstance(sock, dict):
-                    continue
-                socket_type_obj = sock.get("socket_type") or {}
-                socket_type = socket_type_obj.get("type") or socket_type_obj.get("name")
-                gem_item = sock.get("item") or {}
-                gem_id = _positive_int(gem_item.get("id"))
-                if gem_id is not None:
-                    gem_count += 1
-                sockets.append({
-                    "socket_type": socket_type,
-                    "item_id": gem_id,
-                    "name": gem_item.get("name") if gem_id is not None else None,
-                    "display_string": sock.get("display_string"),
-                })
-
-            socket_count = len(sockets)
-            has_empty_socket = gem_count < socket_count
-
-            transmog_item = (item.get("transmog") or {}).get("item") or {}
-            transmog_id = _positive_int(transmog_item.get("id"))
-
-            items.append({
-                "slot": slot.get("name", slot_type.title()),
-                "slot_type": slot_type,
-                "name": item.get("name", "Unknown Item"),
-                "item_id": _positive_int((item.get("item") or {}).get("id")),
-                "media_id": _positive_int((item.get("media") or {}).get("id")),
-                # Missing in Classic; filled in from the item afterwards
-                "item_level": (item.get("level") or {}).get("value"),
-                "quality": quality.get("name", quality_type.title()),
-                "quality_color": ITEM_QUALITY_COLORS.get(quality_type, "#FFFFFF"),
-                "stats": stats,
-                # Transmogrified appearance, if any
-                "transmog": transmog_item.get("name") if transmog_id is not None else None,
-                "transmog_id": transmog_id,
-                # Permanent enchantment, if any
-                "enchantment_id": enchantment_id,
-                "has_enchant": enchantment_id is not None,
-                # Sockets & slotted gems (normalized for UI badges)
-                "sockets": sockets,
-                "socket_count": socket_count,
-                "gem_count": gem_count,
-                "has_empty_socket": has_empty_socket,
-            })
+          if not isinstance(item, dict):
+              continue
+          slot = item.get("slot") or {}
+          quality = item.get("quality") or {}
+          slot_type = slot.get("type", "UNKNOWN")
+          quality_type = (quality.get("type") or "").upper()
+      
+          stats = {}
+          stats_detail = []
+          for stat in item.get("stats") or []:
+              if not isinstance(stat, dict):
+                  continue
+              stat_type_obj = stat.get("type") or {}
+              stat_type = stat_type_obj.get("name") or stat_type_obj.get("type")
+              if not stat_type:
+                  continue
+              value = stat.get("value", 0)
+              stats[stat_type] = value
+              display = stat.get("display") or {}
+              is_negated = bool(stat.get("is_negated"))
+              is_equip_bonus = bool(stat.get("is_equip_bonus"))
+              default_color = "#808080" if is_negated else ("#00FF00" if is_equip_bonus else "#FFFFFF")
+              stats_detail.append({
+                  "name": stat_type,
+                  "label": _clean_wow_text(display.get("display_string")) or f"{value} {stat_type}",
+                  "color": "#808080" if is_negated else _rgba_to_hex(display.get("color"), default_color),
+                  "is_negated": is_negated,
+                  "is_equip_bonus": is_equip_bonus,
+              })
+      
+          enchantment_id = None
+          enchantment_display = None
+          for ench in item.get("enchantments") or []:
+              if not isinstance(ench, dict):
+                  continue
+              ench_slot = ench.get("enchantment_slot") or {}
+              ench_slot_type = (ench_slot.get("type") or "").upper()
+              if ench_slot_type == "PERMANENT" or ench_slot.get("id") == 0:
+                  candidate = _positive_int(ench.get("enchantment_id"))
+                  if candidate is not None:
+                      enchantment_id = candidate
+                      enchantment_display = _clean_wow_text(ench.get("display_string"))
+                      break
+      
+          sockets = []
+          gem_count = 0
+          for sock in item.get("sockets") or []:
+              if not isinstance(sock, dict):
+                  continue
+              socket_type_obj = sock.get("socket_type") or {}
+              socket_type = socket_type_obj.get("type") or socket_type_obj.get("name")
+              gem_item = sock.get("item") or {}
+              gem_id = _positive_int(gem_item.get("id"))
+              if gem_id is not None:
+                  gem_count += 1
+              sockets.append({
+                  "socket_type": socket_type,
+                  "item_id": gem_id,
+                  "name": gem_item.get("name") if gem_id is not None else None,
+                  "display_string": _clean_wow_text(sock.get("display_string")) or sock.get("display_string"),
+              })
+      
+          socket_count = len(sockets)
+          has_empty_socket = gem_count < socket_count
+      
+          transmog_obj = item.get("transmog") or {}
+          transmog_item = transmog_obj.get("item") or {}
+          transmog_id = _positive_int(transmog_item.get("id"))
+      
+          name_desc_obj = item.get("name_description") or {}
+          name_description = (
+              {
+                  "text": _clean_wow_text(name_desc_obj.get("display_string")),
+                  "color": _rgba_to_hex(name_desc_obj.get("color"), "#00FF00"),
+              }
+              if name_desc_obj.get("display_string")
+              else None
+          )
+      
+          set_obj = item.get("set")
+          set_info = None
+          if isinstance(set_obj, dict):
+              set_info = {
+                  "display_string": set_obj.get("display_string"),
+                  "items": [
+                      {
+                          "name": (entry.get("item") or {}).get("name"),
+                          "is_equipped": bool(entry.get("is_equipped")),
+                      }
+                      for entry in (set_obj.get("items") or [])
+                      if isinstance(entry, dict) and (entry.get("item") or {}).get("name")
+                  ],
+                  "effects": [
+                      {
+                          "required_count": eff.get("required_count"),
+                          "text": re.sub(
+                              r"^Set:\s*",
+                              "",
+                              _clean_wow_text(eff.get("display_string")) or "",
+                              flags=re.I,
+                          ),
+                          "is_active": bool(eff.get("is_active")),
+                      }
+                      for eff in (set_obj.get("effects") or [])
+                      if isinstance(eff, dict) and eff.get("display_string")
+                  ],
+              }
+      
+          sell_strings = (item.get("sell_price") or {}).get("display_strings")
+          sell_price = (
+              {
+                  "header": sell_strings.get("header") or "Sell Price:",
+                  "gold": sell_strings.get("gold", "0"),
+                  "silver": sell_strings.get("silver", "0"),
+                  "copper": sell_strings.get("copper", "0"),
+              }
+              if isinstance(sell_strings, dict)
+              else None
+          )
+      
+          requirements = item.get("requirements") or {}
+          level_obj = item.get("level") or {}
+          armor_display = ((item.get("armor") or {}).get("display") or {}).get("display_string")
+      
+          items.append({
+              "slot": slot.get("name", slot_type.title()),
+              "slot_type": slot_type,
+              "name": item.get("name", "Unknown Item"),
+              "item_id": _positive_int((item.get("item") or {}).get("id")),
+              "media_id": _positive_int((item.get("media") or {}).get("id")),
+              # Missing in Classic; filled in from the item afterwards
+              "item_level": level_obj.get("value"),
+              "level_display": level_obj.get("display_string"),
+              "quality": quality.get("name", quality_type.title()),
+              "quality_color": ITEM_QUALITY_COLORS.get(quality_type, "#FFFFFF"),
+              "subclass": (item.get("item_subclass") or {}).get("name"),
+              "binding": (item.get("binding") or {}).get("name"),
+              "armor_display": _clean_wow_text(armor_display) if armor_display else None,
+              "name_description": name_description,
+              "stats": stats,
+              "stats_detail": stats_detail,
+              # Transmogrified appearance, if any
+              "transmog": transmog_item.get("name") if transmog_id is not None else None,
+              "transmog_id": transmog_id,
+              "transmog_display": (
+                  _clean_wow_text(transmog_obj.get("display_string"))
+                  if transmog_id is not None
+                  else None
+              ),
+              # Permanent enchantment, if any
+              "enchantment_id": enchantment_id,
+              "enchantment_display": enchantment_display,
+              "has_enchant": enchantment_id is not None,
+              # Sockets & slotted gems (normalized for UI badges)
+              "sockets": sockets,
+              "socket_count": socket_count,
+              "gem_count": gem_count,
+              "has_empty_socket": has_empty_socket,
+              # Tooltip footer & set metadata
+              "durability": (item.get("durability") or {}).get("display_string"),
+              "required_level": (requirements.get("level") or {}).get("display_string"),
+              "classes_display": (requirements.get("playable_classes") or {}).get("display_string"),
+              "set_info": set_info,
+              "sell_price": sell_price,
+          })
         return items
 
     async def _fetch_server_data(self, realm: str, game_version: str = "retail", ruleset_id: Optional[int] = None) -> Dict[str, Any]:

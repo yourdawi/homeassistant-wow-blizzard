@@ -226,7 +226,120 @@ function enchantPhaseBucket(item: EquippedItem): number {
   return Math.abs(hash) % ENCHANT_PHASE_COUNT;
 }
 
-function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotBadges = true, showEnchantGlint = false) {
+// detailed tooltip
+const CLASS_COLORS: Record<string, string> ={
+    "Warrior": "#C79C6E",
+    "Paladin": "#F58CBA",   
+    "Hunter": "#ABD473",
+    "Rogue": "#FFF569",
+    "Priest": "#FFFFFF",
+    "Death Knight": "#C41F3B",
+    "Shaman": "#0070DE", 
+    "Mage": "#69CCF0",
+    "Warlock": "#9482C9",
+    "Monk": "#00FF96",
+    "Druid": "#FF7D0A",
+    "Demon Hunter": "#A330C9",
+    "Evoker": "#33937F", 
+}
+export function renderItemTooltip(item: EquippedItem) {
+  const statsHtml = (item.stats_detail || [])
+    .map((s) => `<div class="tt-line" style="color:${s.color}">${s.label}</div>`)
+    .join("");
+
+  const enchHtml = item.enchantment_display
+    ? `<div class="tt-ench">${item.enchantment_display}</div>`
+    : "";
+
+  const socketsHtml = (item.sockets || [])
+    .map((sock) => {
+      const gemName = sock.name || "Empty Socket";
+      const bonus = sock.display_string ? ` (${sock.display_string})` : "";
+      return `<div class="tt-socket">◇ ${gemName}${bonus}</div>`;
+    })
+    .join("");
+
+  const setHtml = item.set_info
+    ? `
+      <div class="tt-section tt-set">
+        ${item.set_info.display_string ? `<div class="tt-gold">${item.set_info.display_string}</div>` : ""}
+        ${(item.set_info.items || [])
+          .map(
+            (i) =>
+              `<div class="${i.is_equipped ? "tt-set-equipped" : "tt-muted"}">${i.name}</div>`
+          )
+          .join("")}
+        <div class="tt-spacer"></div>
+        ${(item.set_info.effects || [])
+          .map(
+            (ef) =>
+              `<div class="${ef.is_active ? "tt-green" : "tt-muted"}">(${ef.required_count}) Set: ${ef.text}</div>`
+          )
+          .join("")}
+      </div>`
+    : "";
+
+  const sell = item.sell_price;
+  const sellHtml = sell
+    ? `<div class="tt-section tt-sell">
+        ${sell.header}
+        <span class="coin-g">${sell.gold}</span><span class="dot-g">●</span>
+        <span class="coin-s">${sell.silver}</span><span class="dot-s">●</span>
+        <span class="coin-c">${sell.copper}</span><span class="dot-c">●</span>
+      </div>`
+    : "";
+
+  const classesHtml = item.classes_display
+  ? item.classes_display.replace(
+      /Classes:\s*(.+)/,
+      (_match, cls: string) => {
+        const key = cls.trim();
+        const color = CLASS_COLORS[key] ?? "#ffffff";
+        return `Classes: <span style="color:${color}">${cls}</span>`;
+      },
+    )
+  : "";
+
+  return `
+    <div class="wow-tooltip">
+      <div class="tt-title" style="color:${item.quality_color || "#ffffff"}">${item.name}</div>
+      ${
+        item.name_description
+          ? `<div class="tt-line" style="color:${item.name_description.color}">${item.name_description.text}</div>`
+          : ""
+      }
+      ${item.level_display ? `<div class="tt-gold">${item.level_display}</div>` : ""}
+      ${
+        item.transmog_display
+          ? `<div class="tt-transmog">${item.transmog_display.replace(/\n/g, "<br>")}</div>`
+          : ""
+      }
+      ${item.binding ? `<div class="tt-line">${item.binding}</div>` : ""}
+      <div class="tt-row">
+        <span>${item.slot || ""}</span>
+        <span>${item.subclass || ""}</span>
+      </div>
+      ${item.armor_display ? `<div class="tt-line">${item.armor_display}</div>` : ""}
+      ${statsHtml}
+      ${enchHtml}
+      ${socketsHtml}
+      ${
+        item.durability || classesHtml || item.required_level
+          ? `<div class="tt-section">
+              ${item.durability ? `<div class="tt-line">${item.durability}</div>` : ""}
+              ${classesHtml ? `<div class="tt-line">${classesHtml}</div>` : ""}
+              ${item.required_level ? `<div class="tt-line">${item.required_level}</div>` : ""}
+            </div>`
+          : ""
+      }
+      ${setHtml}
+      ${sellHtml}
+    </div>
+  `;
+}
+
+
+function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotBadges = true, showEnchantGlint = false, showDetailedTooltip = true) {
   if (!item) return html`<div class="slot empty"></div>`;
 
   const level = item.item_level || undefined;
@@ -260,7 +373,8 @@ function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotBa
       ${showSlotBadges ? renderTransmogBadge(badges) : nothing}
       ${showSlotBadges ? renderSocketPips(badges) : nothing}
       ${level ? html`<span class="slot-ilvl">${level}</span>` : nothing}
-      <span class="slot-tooltip" aria-hidden="true">${tooltip}</span>
+      
+      ${showDetailedTooltip ? renderItemTooltip(item) : html`<span class="slot-tooltip" aria-hidden="true">${tooltip}</span>`}
     </div>
   `;
 }
