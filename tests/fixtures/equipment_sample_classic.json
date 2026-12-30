@@ -1,22 +1,22 @@
 {
   "_links": {
     "self": {
-      "href": "https://us.api.blizzard.com/profile/wow/character/raden/classicwarlockdummy/equipment?namespace=profile-classic-us"
+      "href": "https://us.api.blizzard.com/profile/wow/character/testrealm/classicwarlockdummy/equipment?namespace=profile-classic-us"
     }
   },
   "character": {
     "key": {
-      "href": "https://us.api.blizzard.com/profile/wow/character/raden/classicwarlockdummy?namespace=profile-classic-us"
+      "href": "https://us.api.blizzard.com/profile/wow/character/testrealm/classicwarlockdummy?namespace=profile-classic-us"
     },
     "name": "Classic Warlock Dummy",
-    "id": 100173443,
+    "id": 1,
     "realm": {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/realm/6361?namespace=dynamic-classic-us"
+        "href": "https://us.api.blizzard.com/data/wow/realm/1?namespace=dynamic-classic-us"
       },
-      "name": "Ra-den",
-      "id": 6361,
-      "slug": "raden"
+      "name": "Test Realm",
+      "id": 1,
+      "slug": "testrealm"
     }
   },
   "equipped_items": [

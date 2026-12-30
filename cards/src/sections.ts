@@ -103,10 +103,8 @@ const progress: Renderer = (ctx) => {
 interface SlotBadgeState {
   socketTotal: number;
   gemCount: number;
-  hasEmptySocket: boolean;
   hasEnchant: boolean;
   hasTransmog: boolean;
-  summary: string;
 }
 
 // Compute normalized socket/gem, enchant, and transmog indicators for a slot
@@ -116,31 +114,14 @@ function slotBadgeState(item: EquippedItem): SlotBadgeState {
     typeof item.socket_count === "number" && item.socket_count >= 0 ? item.socket_count : sockets.length;
   const parsedGems = sockets.filter((s) => s?.item_id !== undefined).length;
   const gemCount = typeof item.gem_count === "number" && item.gem_count >= 0 ? item.gem_count : parsedGems;
-  const hasEmptySocket =
-    typeof item.has_empty_socket === "boolean"
-      ? item.has_empty_socket
-      : socketTotal > 0 && gemCount < socketTotal;
   const hasEnchant = item.has_enchant === true;
   const hasTransmog = Boolean(item.transmog);
-
-  const parts: string[] = [];
-  if (socketTotal > 0) {
-    parts.push(hasEmptySocket ? `Gems ${gemCount}/${socketTotal} (empty)` : `Gems ${gemCount}/${socketTotal}`);
-  }
-  if (hasEnchant) {
-    parts.push("Enchanted");
-  }
-  if (hasTransmog) {
-    parts.push(item.transmog ? `Transmog: ${item.transmog}` : "Transmog");
-  }
 
   return {
     socketTotal,
     gemCount,
-    hasEmptySocket,
     hasEnchant,
     hasTransmog,
-    summary: parts.join(" · "),
   };
 }
 
@@ -237,7 +218,6 @@ function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotBa
         ...rawBadges,
         socketTotal: 0,
         gemCount: 0,
-        hasEmptySocket: false,
         hasEnchant: false,
         hasTransmog: false,
       };
