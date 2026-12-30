@@ -13,6 +13,8 @@ import {
   type SectionId,
 } from "./data";
 import type { StringKey } from "./i18n";
+import { classMap } from "lit/directives/class-map.js";
+import { styleMap } from "lit/directives/style-map.js";
 
 export interface SectionContext extends BlockContext {
   profile: Record<string, any>;
