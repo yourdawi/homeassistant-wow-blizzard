@@ -246,11 +246,19 @@ function slot(item: EquippedItem | undefined, t: SectionContext["t"], showSlotEf
   const tooltip = buildSlotTooltip(item, level, rawBadges, t);
 
   return html`
-    <div class=${slotClasses} style="--quality: ${item.quality_color || "#333"}" title=${tooltip}>
+    <div
+      class="slot"
+      style="--quality: ${item.quality_color || "#333"}"
+      role="img"
+      aria-label=${tooltip}
+      tabindex="0"
+      @touchstart=${(event: TouchEvent) => (event.currentTarget as HTMLElement).focus()}
+    >
       ${item.icon ? html`<img src=${item.icon} alt=${item.name} loading="lazy" />` : nothing}
       ${showSlotEffects ? renderSlotBadges(badges) : nothing}
       ${showSlotEffects ? renderSocketPips(badges) : nothing}
       ${level ? html`<span class="slot-ilvl">${level}</span>` : nothing}
+      <span class="slot-tooltip" aria-hidden="true">${tooltip}</span>
     </div>
   `;
 }
@@ -260,15 +268,18 @@ const equipment: Renderer = (ctx) => {
   if (!items.length) return nothing;
   const bySlot = new Map(items.map((item) => [item.slot_type, item]));
   const weapons = SLOTS_WEAPONS.filter((s) => bySlot.has(s) || s !== "RANGED");
+
   const showSlotEffects = ctx.showSlotEffects !== false;
-  return html`
-    <div class="paperdoll">
+  return section(
+    ctx,
+    "section_equipment",
+    html`<div class="paperdoll">
       <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s), ctx.t, showSlotEffects))}</div>
       <div class="figure" style=${ctx.render ? `background-image: ${cssUrl(ctx.render)}` : ""}></div>
       <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), ctx.t, showSlotEffects))}</div>
       <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), ctx.t, showSlotEffects))}</div>
-    </div>
-  `;
+    </div>`,
+  );
 };
 
 

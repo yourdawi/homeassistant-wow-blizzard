@@ -17,6 +17,7 @@ export interface BlockContext {
   date(value: unknown, withTime?: boolean): string;
   moreInfo(state?: HassEntityState): void;
   copy(text: string): void;
+  sectionState?: { collapsed: boolean; toggle(): void };
 }
 
 export type Content = TemplateResult | typeof nothing;
@@ -29,10 +30,25 @@ export function cssUrl(url: string): string {
 /** A titled section; the title is a text key, or { text } for names from the API. */
 export function section(ctx: BlockContext, title: StringKey | { text: string }, body: Content, extra?: string): Content {
   if (body === nothing) return nothing;
+  const heading = html`<span>${typeof title === "string" ? ctx.t(title) : title.text}${extra ? html` <small>${extra}</small>` : nothing}</span>`;
   return html`
     <section>
-      <h3 class="section-title heading"><span>${typeof title === "string" ? ctx.t(title) : title.text}${extra ? html` <small>${extra}</small>` : nothing}</span></h3>
-      ${body}
+      <h3 class="section-title heading">
+        ${ctx.sectionState
+          ? html`<button class="section-toggle" aria-expanded=${!ctx.sectionState.collapsed} @click=${ctx.sectionState.toggle}>
+              ${heading}<span class="section-chevron" aria-hidden="true"></span>
+            </button>`
+          : heading}
+      </h3>
+      ${ctx.sectionState
+        ? html`<div
+            class="section-content${ctx.sectionState.collapsed ? " collapsed" : ""}"
+            aria-hidden=${ctx.sectionState.collapsed}
+            ?inert=${ctx.sectionState.collapsed}
+          >
+            <div class="section-content-inner">${body}</div>
+          </div>`
+        : body}
     </section>
   `;
 }
@@ -146,6 +162,56 @@ export const blockStyles = css`
     font-size: 0.75rem;
     color: var(--wow-text-dim);
   }
+  .section-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .section-toggle:focus-visible {
+    outline: 2px solid var(--wow-gold);
+    outline-offset: 3px;
+  }
+  .section-chevron {
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 120ms ease;
+  }
+  .section-toggle[aria-expanded="false"] .section-chevron {
+    transform: translateY(0) rotate(-45deg);
+  }
+  .section-content {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 220ms ease, opacity 160ms ease;
+    overflow: visible;
+  }
+  .section-content.collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    overflow: hidden;
+  }
+  .section-content-inner {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
+  }
+  @media (prefers-reduced-motion: reduce) {
+  .section-chevron,
+  .section-content {
+    transition: none;
+  }
+}
   .section-label {
     font-size: 0.7rem;
     text-transform: uppercase;
@@ -471,6 +537,39 @@ export const blockStyles = css`
     box-shadow: 0 0 6px color-mix(in srgb, var(--quality, #000) 40%, transparent);
     isolation: isolate;
   }
+  .slot-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(240px, 75vw);
+    padding: 6px 8px;
+    border: 1px solid var(--wow-gold-dim);
+    border-radius: 4px;
+    background: var(--wow-panel);
+    color: var(--wow-text);
+    box-shadow: 0 2px 8px #000;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    pointer-events: none;
+  }
+  .slot:hover .slot-tooltip,
+  .slot:focus .slot-tooltip {
+    display: block;
+  }
+  .paperdoll > .slots:first-child .slot-tooltip {
+    left: 0;
+    transform: none;
+  }
+  .paperdoll > .slots:nth-of-type(3) .slot-tooltip {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
   .slot.empty {
     border-color: rgba(255, 255, 255, 0.08);
     background: rgba(0, 0, 0, 0.35);
@@ -481,6 +580,7 @@ export const blockStyles = css`
     height: 100%;
     display: block;
     overflow: hidden;
+    border-radius: 2px;
   }
   .slot-ilvl {
     position: absolute;
