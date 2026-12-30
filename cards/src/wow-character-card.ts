@@ -36,6 +36,7 @@ export interface CharacterCardConfig extends LovelaceCardConfig {
   show_equipment?: boolean;
   show_slot_badges?: boolean;
   show_enchant_glint?: boolean;
+  show_detailed_tooltips?: boolean;
 }
 
 const LEGACY_KEYS = ["show_stats", "show_progress", "show_equipment"] as const;
@@ -114,6 +115,7 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         { name: "show_render", selector: { boolean: {} } },
         { name: "show_slot_badges", selector: { boolean: {} } },
         { name: "show_enchant_glint", selector: { boolean: {} } },
+        { name: "show_detailed_tooltips", selector: { boolean: {} } },
       ],
       data: {
         device: config.device || undefined,
@@ -121,6 +123,7 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
         show_render: config.show_render !== false,
         show_slot_badges: config.show_slot_badges !== false,
         show_enchant_glint: config.show_enchant_glint === true,
+        show_detailed_tooltips: config.show_detailed_tooltips  !== false,
       },
     };
   }
@@ -137,6 +140,8 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     else next.show_slot_badges = false;
     if (value.show_enchant_glint === true) next.show_enchant_glint = true;
     else delete next.show_enchant_glint;
+    if (value.show_detailed_tooltips) delete next.show_detailed_tooltips;
+    else next.show_detailed_tooltips = false;
     return next;
   }
 
@@ -184,8 +189,9 @@ export class WowCharacterCard extends WowBaseCard<CharacterCardConfig> {
     const classColor = profile.class_color || "var(--wow-gold)";
     const showSlotBadges = this._config.show_slot_badges !== false;
     const showEnchantGlint = this._config.show_enchant_glint === true;
+    const showDetailedTooltip = this._config.show_detailed_tooltips !== false;
     const render = this._config.show_render !== false ? profile.full_body_url || profile.avatar_url : undefined;
-    const ctx: SectionContext = { ...this.blockContext(entities), profile, render, showSlotBadges, showEnchantGlint };
+    const ctx: SectionContext = { ...this.blockContext(entities), profile, render, showSlotBadges, showEnchantGlint, showDetailedTooltip };
 
     return html`
       <ha-card class=${faction} style="--class-color: ${classColor}">

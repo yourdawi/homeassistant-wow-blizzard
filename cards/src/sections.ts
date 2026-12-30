@@ -21,6 +21,7 @@ export interface SectionContext extends BlockContext {
   render?: string;
   showSlotBadges?: boolean;
   showEnchantGlint?: boolean;
+  showDetailedTooltip?: boolean;
 }
 
 type Renderer = (ctx: SectionContext) => TemplateResult | typeof nothing;
@@ -459,15 +460,16 @@ const equipment: Renderer = (ctx) => {
   const weapons = SLOTS_WEAPONS.filter((s) => bySlot.has(s) || s !== "RANGED");
   const showSlotBadges = ctx.showSlotBadges !== false;
   const showEnchantGlint = ctx.showEnchantGlint === true;
+  const showDetailedTooltip = ctx.showDetailedTooltip !== false;
   
   return section(
     ctx,
     "section_equipment",
     html`<div class="paperdoll">
-      <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint))}</div>
+      <div class="slots">${SLOTS_LEFT.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint, showDetailedTooltip))}</div>
       <div class="figure" style=${ctx.render ? `background-image: ${cssUrl(ctx.render)}` : ""}></div>
-      <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint))}</div>
-      <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint))}</div>
+      <div class="slots">${SLOTS_RIGHT.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint, showDetailedTooltip))}</div>
+      <div class="weapons">${weapons.map((s) => slot(bySlot.get(s), ctx.t, showSlotBadges, showEnchantGlint, showDetailedTooltip))}</div>
     </div>`,
   );
 };
