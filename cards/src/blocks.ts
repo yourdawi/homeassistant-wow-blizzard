@@ -706,6 +706,27 @@ export const blockStyles = css`
     }
   }
   
+  /* Basic tooltip */
+  .slot-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(240px, 75vw);
+    padding: 6px 8px;
+    border: 1px solid var(--wow-gold-dim);
+    border-radius: 4px;
+    background: var(--wow-panel);
+    color: var(--wow-text);
+    box-shadow: 0 2px 8px #000;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    pointer-events: none;
+  }
   /* Detailed Blizzard-style tooltip */
   .wow-tooltip {
     display: none;
