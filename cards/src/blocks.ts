@@ -715,8 +715,8 @@ export const blockStyles = css`
     left: calc(100% + 10px);
     box-sizing: border-box;
     width: max-content;
-    min-width: 220px;
-    max-width: min(320px, calc(100vw - 48px));
+    min-width: 200px;
+    max-width: min(250px, calc(50vw - 48px));
     padding: 10px 12px;
     border: 1px solid #3b3f66;
     border-radius: 4px;
@@ -798,5 +798,7 @@ export const blockStyles = css`
   .wow-tooltip .dot-s { color: #c7c7cf; }
   .wow-tooltip .coin-c,
   .wow-tooltip .dot-c { color: #ed7d31; }
-
+  .wow-tooltip .tt-spells { color: #1eff00; }
+  .wow-tooltip .tt-spell + .tt-spell { margin-top: 4px; }
+  .wow-tooltip .tt-flavor { color: #ffd100; ont-style: italic; }
 `;
