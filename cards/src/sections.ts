@@ -270,9 +270,9 @@ const equipment: Renderer = (ctx) => {
   if (!items.length) return nothing;
   const bySlot = new Map(items.map((item) => [item.slot_type, item]));
   const weapons = SLOTS_WEAPONS.filter((s) => bySlot.has(s) || s !== "RANGED");
-
   const showSlotBadges = ctx.showSlotBadges !== false;
   const showEnchantGlint = ctx.showEnchantGlint === true;
+  
   return section(
     ctx,
     "section_equipment",
