@@ -1,0 +1,3813 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/illidan/retaildhdummy/equipment?namespace=profile-us"
+    }
+  },
+  "character": {
+    "key": {
+      "href": "https://us.api.blizzard.com/profile/wow/character/illidan/retaildhdummy?namespace=profile-us"
+    },
+    "name": "Retail DemonHunter Dummy",
+    "id": 229469544,
+    "realm": {
+      "key": {
+        "href": "https://us.api.blizzard.com/data/wow/realm/57?namespace=dynamic-us"
+      },
+      "name": "Illidan",
+      "id": 57,
+      "slug": "illidan"
+    },
+    "slug": "retaildhdummy"
+  },
+  "equipped_items": [
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/250033?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250033
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Helm - Empowered Rune of Avoidance |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 8017,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "sockets": [
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240983?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Indecipherable Eversong Diamond",
+            "id": 240983
+          },
+          "display_string": "+32 Primary Stat",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240983?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240983
+          }
+        }
+      ],
+      "slot": {
+        "type": "HEAD",
+        "name": "Head"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13335,
+        13786,
+        13338,
+        13575,
+        3183,
+        13534
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Devouring Reaver's Intake",
+      "modified_appearance_id": 297417,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/250033?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250033
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "HEAD",
+        "name": "Head"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 116,
+        "display": {
+          "display_string": "116 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 135,
+          "display": {
+            "display_string": "+135 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 135,
+          "is_negated": true,
+          "display": {
+            "display_string": "+135 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 2579,
+          "display": {
+            "display_string": "+2,579 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 118,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+118 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 54,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+54 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 459418,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "45",
+          "silver": "94",
+          "copper": "18"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/12?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Demon Hunter",
+              "id": 12
+            }
+          ],
+          "display_string": "Classes: Demon Hunter"
+        }
+      },
+      "set": {
+        "item_set": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item-set/1979?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Devouring Reaver's Sheathe",
+          "id": 1979
+        },
+        "items": [
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250036?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Engine",
+              "id": 250036
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250034?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Essence Grips",
+              "id": 250034
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250033?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Intake",
+              "id": 250033
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250032?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Pistons",
+              "id": 250032
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250031?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Exhaustplates",
+              "id": 250031
+            },
+            "is_equipped": true
+          }
+        ],
+        "effects": [
+          {
+            "display_string": "Set: Void Ray damage increased by 10%.",
+            "required_count": 2,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: Collapsing Star damage increased by 10% and it now generates 10 Fury.",
+            "required_count": 4,
+            "is_active": true
+          }
+        ],
+        "display_string": "Devouring Reaver's Sheathe (4/5)"
+      },
+      "level": {
+        "value": 298,
+        "display_string": "Item Level 298"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22478?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Helmet",
+          "id": 22478
+        },
+        "display_string": "Transmogrified to:\nBonescythe Helmet",
+        "item_modified_appearance_id": 8858
+      },
+      "durability": {
+        "value": 100,
+        "display_string": "Durability 100 / 100"
+      },
+      "name_description": {
+        "display_string": "Mythic Sporefused: Myth",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/249368?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249368
+      },
+      "sockets": [
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Flawless Masterful Peridot",
+            "id": 240892
+          },
+          "display_string": "+16 Haste & +7 Mastery",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240892
+          }
+        }
+      ],
+      "slot": {
+        "type": "NECK",
+        "name": "Neck"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13668,
+        13335,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Eternal Voidsong Chain",
+      "modified_appearance_id": 0,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/249368?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249368
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "NECK",
+        "name": "Neck"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1309,
+          "display": {
+            "display_string": "+1,309 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 255,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+255 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 48,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+48 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1271211?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Eternal Voidsong Chain",
+            "id": 1271211
+          },
+          "description": "Equip: Dealing Shadow damage has a chance to unleash a Voidstalker Sting, dealing 6,357 Shadow damage to your target over 10 sec. If reapplied, any remaining damage is added to the next Sting."
+        }
+      ],
+      "sell_price": {
+        "value": 248655,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "24",
+          "silver": "86",
+          "copper": "55"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "is_subclass_hidden": true,
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/250031?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250031
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Shoulders - Amirdrassil's Grace |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 8001,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "SHOULDER",
+        "name": "Shoulders"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        13335,
+        13340,
+        6652,
+        13574,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Devouring Reaver's Exhaustplates",
+      "modified_appearance_id": 297393,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/250031?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250031
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "SHOULDER",
+        "name": "Shoulder"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 101,
+        "display": {
+          "display_string": "101 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 93,
+          "display": {
+            "display_string": "+93 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 93,
+          "is_negated": true,
+          "display": {
+            "display_string": "+93 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1745,
+          "display": {
+            "display_string": "+1,745 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Critical Strike"
+          },
+          "value": 40,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+40 Critical Strike",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 83,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+83 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 454102,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "45",
+          "silver": "41",
+          "copper": "2"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/12?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Demon Hunter",
+              "id": 12
+            }
+          ],
+          "display_string": "Classes: Demon Hunter"
+        }
+      },
+      "set": {
+        "item_set": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item-set/1979?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Devouring Reaver's Sheathe",
+          "id": 1979
+        },
+        "items": [
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250036?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Engine",
+              "id": 250036
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250034?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Essence Grips",
+              "id": 250034
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250033?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Intake",
+              "id": 250033
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250032?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Pistons",
+              "id": 250032
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250031?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Exhaustplates",
+              "id": 250031
+            },
+            "is_equipped": true
+          }
+        ],
+        "effects": [
+          {
+            "display_string": "Set: Void Ray damage increased by 10%.",
+            "required_count": 2,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: Collapsing Star damage increased by 10% and it now generates 10 Fury.",
+            "required_count": 4,
+            "is_active": true
+          }
+        ],
+        "display_string": "Devouring Reaver's Sheathe (4/5)"
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22479?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Pauldrons",
+          "id": 22479
+        },
+        "display_string": "Transmogrified to:\nBonescythe Pauldrons\nBonescythe Pauldrons",
+        "item_modified_appearance_id": 8859,
+        "second_item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22479?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Pauldrons",
+          "id": 22479
+        },
+        "second_item_modified_appearance_id": 8859
+      },
+      "durability": {
+        "value": 100,
+        "display_string": "Durability 100 / 100"
+      },
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/10056?namespace=static-12.1.7_71067-us"
+        },
+        "id": 10056
+      },
+      "slot": {
+        "type": "SHIRT",
+        "name": "Shirt"
+      },
+      "quantity": 1,
+      "quality": {
+        "type": "UNCOMMON",
+        "name": "Uncommon"
+      },
+      "name": "Orange Mageweave Shirt",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/10056?namespace=static-12.1.7_71067-us"
+        },
+        "id": 10056
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "BODY",
+        "name": "Shirt"
+      },
+      "binding": {
+        "type": "ON_EQUIP",
+        "name": "Binds when equipped"
+      },
+      "sell_price": {
+        "value": 1500,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "0",
+          "silver": "15",
+          "copper": "0"
+        }
+      },
+      "level": {
+        "value": 1,
+        "display_string": "Item Level 1"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/167182?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Cerulean Filigreed Doublet",
+          "id": 167182
+        },
+        "display_string": "Transmogrified to:\nCerulean Filigreed Doublet",
+        "item_modified_appearance_id": 103302
+      },
+      "is_subclass_hidden": true
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/250036?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250036
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Chest - Mark of the Worldsoul |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 7987,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "CHEST",
+        "name": "Chest"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        13335,
+        13336,
+        6652,
+        13575,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Devouring Reaver's Engine",
+      "modified_appearance_id": 297453,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/250036?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250036
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "CHEST",
+        "name": "Chest"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 147,
+        "display": {
+          "display_string": "147 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 124,
+          "display": {
+            "display_string": "+124 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 124,
+          "is_negated": true,
+          "display": {
+            "display_string": "+124 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 2326,
+          "display": {
+            "display_string": "+2,326 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Critical Strike"
+          },
+          "value": 54,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+54 Critical Strike",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 110,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+110 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 558643,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "55",
+          "silver": "86",
+          "copper": "43"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/12?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Demon Hunter",
+              "id": 12
+            }
+          ],
+          "display_string": "Classes: Demon Hunter"
+        }
+      },
+      "set": {
+        "item_set": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item-set/1979?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Devouring Reaver's Sheathe",
+          "id": 1979
+        },
+        "items": [
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250036?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Engine",
+              "id": 250036
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250034?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Essence Grips",
+              "id": 250034
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250033?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Intake",
+              "id": 250033
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250032?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Pistons",
+              "id": 250032
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250031?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Exhaustplates",
+              "id": 250031
+            },
+            "is_equipped": true
+          }
+        ],
+        "effects": [
+          {
+            "display_string": "Set: Void Ray damage increased by 10%.",
+            "required_count": 2,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: Collapsing Star damage increased by 10% and it now generates 10 Fury.",
+            "required_count": 4,
+            "is_active": true
+          }
+        ],
+        "display_string": "Devouring Reaver's Sheathe (4/5)"
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22476?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Breastplate",
+          "id": 22476
+        },
+        "display_string": "Transmogrified to:\nBonescythe Breastplate",
+        "item_modified_appearance_id": 8856
+      },
+      "durability": {
+        "value": 165,
+        "display_string": "Durability 165 / 165"
+      },
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/268286?namespace=static-12.1.7_71067-us"
+        },
+        "id": 268286
+      },
+      "sockets": [
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Flawless Masterful Peridot",
+            "id": 240892
+          },
+          "display_string": "+16 Haste & +7 Mastery",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240892
+          }
+        }
+      ],
+      "slot": {
+        "type": "WAIST",
+        "name": "Waist"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13534,
+        13577,
+        13335,
+        13786
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Sash of the Putrid Giant",
+      "modified_appearance_id": 304541,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/268286?namespace=static-12.1.7_71067-us"
+        },
+        "id": 268286
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "WAIST",
+        "name": "Waist"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 87,
+        "display": {
+          "display_string": "87 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 101,
+          "display": {
+            "display_string": "+101 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 101,
+          "is_negated": true,
+          "display": {
+            "display_string": "+101 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1935,
+          "display": {
+            "display_string": "+1,935 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Critical Strike"
+          },
+          "value": 90,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+90 Critical Strike",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 39,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+39 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 296216,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "29",
+          "silver": "62",
+          "copper": "16"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 298,
+        "display_string": "Item Level 298"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22482?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Waistguard",
+          "id": 22482
+        },
+        "display_string": "Transmogrified to:\nBonescythe Waistguard",
+        "item_modified_appearance_id": 8862
+      },
+      "durability": {
+        "value": 55,
+        "display_string": "Durability 55 / 55"
+      },
+      "name_description": {
+        "display_string": "Mythic Sporefused: Myth",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/260373?namespace=static-12.1.7_71067-us"
+        },
+        "id": 260373
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: +41 Intellect & +115 Stamina |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240133?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Sunfire Silk Spellthread",
+            "id": 240133
+          },
+          "enchantment_id": 7935,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "LEGS",
+        "name": "Legs"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13577,
+        13335,
+        10844,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Power Stance Breeches",
+      "modified_appearance_id": 302121,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/260373?namespace=static-12.1.7_71067-us"
+        },
+        "id": 260373
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "LEGS",
+        "name": "Legs"
+      },
+      "binding": {
+        "type": "ON_EQUIP",
+        "name": "Binds when equipped"
+      },
+      "armor": {
+        "value": 128,
+        "display": {
+          "display_string": "128 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 124,
+          "display": {
+            "display_string": "+124 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 124,
+          "is_negated": true,
+          "display": {
+            "display_string": "+124 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 2326,
+          "display": {
+            "display_string": "+2,326 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 110,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+110 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 55,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+55 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 592060,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "59",
+          "silver": "20",
+          "copper": "60"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22477?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Legplates",
+          "id": 22477
+        },
+        "display_string": "Transmogrified to:\nBonescythe Legplates",
+        "item_modified_appearance_id": 8857
+      },
+      "durability": {
+        "value": 120,
+        "display_string": "Durability 120 / 120"
+      },
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      },
+      "modified_crafting_stat": [
+        {
+          "id": 36,
+          "type": "HASTE_RATING",
+          "name": "Haste"
+        },
+        {
+          "id": 49,
+          "type": "MASTERY_RATING",
+          "name": "Mastery"
+        }
+      ]
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/250035?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250035
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Boots - Lynx's Dexterity |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 7963,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "FEET",
+        "name": "Feet"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        12806,
+        13335,
+        40,
+        3174
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Devouring Reaver's Soul Flatteners",
+      "modified_appearance_id": 297441,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/250035?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250035
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "FEET",
+        "name": "Feet"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 92,
+        "display": {
+          "display_string": "92 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 93,
+          "display": {
+            "display_string": "+93 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 93,
+          "is_negated": true,
+          "display": {
+            "display_string": "+93 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1745,
+          "display": {
+            "display_string": "+1,745 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Critical Strike"
+          },
+          "value": 37,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+37 Critical Strike",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 86,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+86 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "COMBAT_RATING_AVOIDANCE",
+            "name": "Avoidance"
+          },
+          "value": 53,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+53 Avoidance",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 460565,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "46",
+          "silver": "5",
+          "copper": "65"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/12?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Demon Hunter",
+              "id": 12
+            }
+          ],
+          "display_string": "Classes: Demon Hunter"
+        }
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22480?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Sabatons",
+          "id": 22480
+        },
+        "display_string": "Transmogrified to:\nBonescythe Sabatons",
+        "item_modified_appearance_id": 8860
+      },
+      "durability": {
+        "value": 80,
+        "display_string": "Durability 80 / 80"
+      },
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/250029?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250029
+      },
+      "sockets": [
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Flawless Masterful Peridot",
+            "id": 240892
+          },
+          "display_string": "+16 Haste & +7 Mastery",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240892
+          }
+        }
+      ],
+      "slot": {
+        "type": "WRIST",
+        "name": "Wrist"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13335,
+        13534,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Devouring Reaver's Support Straps",
+      "modified_appearance_id": 297369,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/250029?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250029
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "WRIST",
+        "name": "Wrist"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 73,
+        "display": {
+          "display_string": "73 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 70,
+          "display": {
+            "display_string": "+70 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 70,
+          "is_negated": true,
+          "display": {
+            "display_string": "+70 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1309,
+          "display": {
+            "display_string": "+1,309 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 29,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+29 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 63,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+63 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 302890,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "30",
+          "silver": "28",
+          "copper": "90"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/12?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Demon Hunter",
+              "id": 12
+            }
+          ],
+          "display_string": "Classes: Demon Hunter"
+        }
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/219334?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Rune-Branded Armbands",
+          "id": 219334
+        },
+        "display_string": "Transmogrified to:\nRune-Branded Armbands",
+        "item_modified_appearance_id": 218273
+      },
+      "durability": {
+        "value": 55,
+        "display_string": "Durability 55 / 55"
+      },
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/250034?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250034
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: +3 Stamina",
+          "source_item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/34330?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Heavy Knothide Armor Kit",
+            "id": 34330
+          },
+          "enchantment_id": 2841,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "HANDS",
+        "name": "Hands"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        13335,
+        13337,
+        6652,
+        13574,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Devouring Reaver's Essence Grips",
+      "modified_appearance_id": 297429,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/250034?namespace=static-12.1.7_71067-us"
+        },
+        "id": 250034
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "inventory_type": {
+        "type": "HAND",
+        "name": "Hands"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "armor": {
+        "value": 83,
+        "display": {
+          "display_string": "83 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 93,
+          "display": {
+            "display_string": "+93 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 93,
+          "is_negated": true,
+          "display": {
+            "display_string": "+93 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1745,
+          "display": {
+            "display_string": "+1,745 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Critical Strike"
+          },
+          "value": 82,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+82 Critical Strike",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 42,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+42 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 308294,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "30",
+          "silver": "82",
+          "copper": "94"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        },
+        "playable_classes": {
+          "links": [
+            {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/playable-class/12?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Demon Hunter",
+              "id": 12
+            }
+          ],
+          "display_string": "Classes: Demon Hunter"
+        }
+      },
+      "set": {
+        "item_set": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item-set/1979?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Devouring Reaver's Sheathe",
+          "id": 1979
+        },
+        "items": [
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250036?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Engine",
+              "id": 250036
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250034?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Essence Grips",
+              "id": 250034
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250033?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Intake",
+              "id": 250033
+            },
+            "is_equipped": true
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250032?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Pistons",
+              "id": 250032
+            }
+          },
+          {
+            "item": {
+              "key": {
+                "href": "https://us.api.blizzard.com/data/wow/item/250031?namespace=static-12.1.7_71067-us"
+              },
+              "name": "Devouring Reaver's Exhaustplates",
+              "id": 250031
+            },
+            "is_equipped": true
+          }
+        ],
+        "effects": [
+          {
+            "display_string": "Set: Void Ray damage increased by 10%.",
+            "required_count": 2,
+            "is_active": true
+          },
+          {
+            "display_string": "Set: Collapsing Star damage increased by 10% and it now generates 10 Fury.",
+            "required_count": 4,
+            "is_active": true
+          }
+        ],
+        "display_string": "Devouring Reaver's Sheathe (4/5)"
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/22481?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Bonescythe Gauntlets",
+          "id": 22481
+        },
+        "display_string": "Transmogrified to:\nBonescythe Gauntlets",
+        "item_modified_appearance_id": 8861
+      },
+      "durability": {
+        "value": 55,
+        "display_string": "Durability 55 / 55"
+      },
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/268290?namespace=static-12.1.7_71067-us"
+        },
+        "id": 268290
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Ring - Eyes of the Eagle |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 7967,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "sockets": [
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Flawless Masterful Peridot",
+            "id": 240892
+          },
+          "display_string": "+16 Haste & +7 Mastery",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240892
+          }
+        }
+      ],
+      "slot": {
+        "type": "FINGER_1",
+        "name": "Ring 1"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13668,
+        13335,
+        13786
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Sporecaller's Blooming Loop",
+      "modified_appearance_id": 0,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/268290?namespace=static-12.1.7_71067-us"
+        },
+        "id": 268290
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "FINGER",
+        "name": "Finger"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "unique_equipped": "Unique-Equipped",
+      "stats": [
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1451,
+          "display": {
+            "display_string": "+1,451 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 268,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+268 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 55,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+55 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1285138?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Sporecaller's Blooming Loop",
+            "id": 1285138
+          },
+          "description": "Equip: Dealing Nature damage has a chance to inflict Rotbloom, dealing 4,043 Nature damage over 15 sec. If the enemy is already afflicted by your Rotbloom, it is consumed to deal 120% of its remaining damage."
+        }
+      ],
+      "sell_price": {
+        "value": 375722,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "37",
+          "silver": "57",
+          "copper": "22"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 298,
+        "display_string": "Item Level 298"
+      },
+      "is_subclass_hidden": true,
+      "name_description": {
+        "display_string": "Mythic Sporefused: Myth",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/249920?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249920
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Ring - Eyes of the Eagle |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 7967,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "sockets": [
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Flawless Masterful Peridot",
+            "id": 240892
+          },
+          "display_string": "+16 Haste & +7 Mastery",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240892
+          }
+        },
+        {
+          "socket_type": {
+            "type": "PRISMATIC",
+            "name": "Prismatic Socket"
+          },
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Flawless Masterful Peridot",
+            "id": 240892
+          },
+          "display_string": "+16 Haste & +7 Mastery",
+          "media": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/media/item/240892?namespace=static-12.1.7_71067-us"
+            },
+            "id": 240892
+          }
+        }
+      ],
+      "slot": {
+        "type": "FINGER_2",
+        "name": "Ring 2"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        41,
+        13668,
+        13335,
+        12806
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Eye of Midnight",
+      "modified_appearance_id": 0,
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/249920?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249920
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "FINGER",
+        "name": "Finger"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "unique_equipped": "Unique-Equipped",
+      "stats": [
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1309,
+          "display": {
+            "display_string": "+1,309 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 303,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+303 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "COMBAT_RATING_LIFESTEAL",
+            "name": "Leech"
+          },
+          "value": 52,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+52 Leech",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1266505?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Eye of Midnight",
+            "id": 1266505
+          },
+          "description": "Equip: Taking Shadow damage greater than 15% of your maximum health grants you a barrier absorbing up to 14,866 damage and increasing your Avoidance by 91 while it holds. This effect may occur every 30 sec."
+        }
+      ],
+      "sell_price": {
+        "value": 384039,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "38",
+          "silver": "40",
+          "copper": "39"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 289,
+        "display_string": "Item Level 289"
+      },
+      "is_subclass_hidden": true,
+      "name_description": {
+        "display_string": "Mythic",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/249346?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249346
+      },
+      "slot": {
+        "type": "TRINKET_1",
+        "name": "Trinket 1"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        40,
+        13335,
+        13654
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Vaelgor's Final Stare",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/249346?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249346
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "TRINKET",
+        "name": "Trinket"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "unique_equipped": "Unique-Equipped",
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 128,
+          "display": {
+            "display_string": "+128 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "COMBAT_RATING_AVOIDANCE",
+            "name": "Avoidance"
+          },
+          "value": 55,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+55 Avoidance",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1260459?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Nullsight",
+            "id": 1260459
+          },
+          "description": "Use: Seize the eye's draconic power, granting you 1,145 Mastery diminishing over 15 sec and allowing you to see hidden enemies. (1 Min 30 Sec Cooldown)"
+        }
+      ],
+      "sell_price": {
+        "value": 495913,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "49",
+          "silver": "59",
+          "copper": "13"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 298,
+        "display_string": "Item Level 298"
+      },
+      "is_subclass_hidden": true,
+      "name_description": {
+        "display_string": "Mythic Ascendant Voidforged: Myth",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/249343?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249343
+      },
+      "slot": {
+        "type": "TRINKET_2",
+        "name": "Trinket 2"
+      },
+      "quantity": 1,
+      "context": 6,
+      "bonus_list": [
+        6652,
+        13335,
+        13654
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Gaze of the Alnseer",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/249343?namespace=static-12.1.7_71067-us"
+        },
+        "id": 249343
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "TRINKET",
+        "name": "Trinket"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "unique_equipped": "Unique-Equipped",
+      "stats": [
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 123,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+123 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1256896?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Gaze of the Alnseer",
+            "id": 1256896
+          },
+          "description": "Equip: Your damage and healing has a chance to grant you Alnsight for 12 sec. While active, casting spells and abilities manifests unstable Alnscorned and consumes their essence to grant you 26 Intellect for 12 sec. Multiple applications may overlap."
+        }
+      ],
+      "sell_price": {
+        "value": 490351,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "49",
+          "silver": "3",
+          "copper": "51"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "description": "There are some places the faithful dare not look.",
+      "level": {
+        "value": 298,
+        "display_string": "Item Level 298"
+      },
+      "is_subclass_hidden": true,
+      "name_description": {
+        "display_string": "Mythic Ascendant Voidforged: Myth",
+        "color": {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/239656?namespace=static-12.1.7_71067-us"
+        },
+        "id": 239656
+      },
+      "slot": {
+        "type": "BACK",
+        "name": "Back"
+      },
+      "quantity": 1,
+      "context": 13,
+      "bonus_list": [
+        12214,
+        13667,
+        12497,
+        12066,
+        8960,
+        12384,
+        8793,
+        13622
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Adherent's Silken Shroud",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/239656?namespace=static-12.1.7_71067-us"
+        },
+        "id": 239656
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/1?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Cloth",
+        "id": 1
+      },
+      "inventory_type": {
+        "type": "CLOAK",
+        "name": "Back"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "limit_category": "Unique-Equipped: Embellished (2)",
+      "armor": {
+        "value": 57,
+        "display": {
+          "display_string": "57 Armor",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 67,
+          "display": {
+            "display_string": "+67 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 67,
+          "is_negated": true,
+          "display": {
+            "display_string": "+67 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STRENGTH",
+            "name": "Strength"
+          },
+          "value": 67,
+          "is_negated": true,
+          "display": {
+            "display_string": "+67 Strength",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1248,
+          "display": {
+            "display_string": "+1,248 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 45,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+45 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 45,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+45 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1283697?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Arcanoweave Lining",
+            "id": 1283697
+          },
+          "description": "Equip: Your spells and abilities have a chance to draw in a mana wyrm that will empower you and an ally with Arcanoweave Insight, increasing your Intellect by 44 and your ally's Primary Stat by 11.",
+          "display_color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 719089,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "71",
+          "silver": "90",
+          "copper": "89"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 285,
+        "display_string": "Item Level 285"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/134111?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Hidden Cloak",
+          "id": 134111
+        },
+        "display_string": "Transmogrified to:\nHidden Cloak",
+        "item_modified_appearance_id": 77345
+      },
+      "is_subclass_hidden": true,
+      "name_description": {
+        "display_string": "Radiance Crafted",
+        "color": {
+          "r": 25,
+          "g": 255,
+          "b": 25,
+          "a": 1
+        }
+      },
+      "modified_crafting_stat": [
+        {
+          "id": 40,
+          "type": "VERSATILITY",
+          "name": "Versatility"
+        },
+        {
+          "id": 36,
+          "type": "HASTE_RATING",
+          "name": "Haste"
+        }
+      ]
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/268203?namespace=static-12.1.7_71067-us"
+        },
+        "id": 268203
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Weapon - Arcane Mastery |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 8041,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "MAIN_HAND",
+        "name": "Main Hand"
+      },
+      "quantity": 1,
+      "context": 3,
+      "bonus_list": [
+        6652,
+        13333,
+        12837
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Hexing Spiritrender",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/268203?namespace=static-12.1.7_71067-us"
+        },
+        "id": 268203
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/2/item-subclass/15?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Dagger",
+        "id": 15
+      },
+      "inventory_type": {
+        "type": "WEAPON",
+        "name": "One-Hand"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "weapon": {
+        "damage": {
+          "min_value": 55,
+          "max_value": 92,
+          "display_string": "55 - 92 Damage",
+          "damage_class": {
+            "type": "PHYSICAL",
+            "name": "Physical"
+          }
+        },
+        "attack_speed": {
+          "value": 1800,
+          "display_string": "Speed 1.80"
+        },
+        "dps": {
+          "value": 40.833332,
+          "display_string": "(40.8 damage per second)"
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 419,
+          "display": {
+            "display_string": "+419 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1397,
+          "display": {
+            "display_string": "+1,397 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "CRIT_RATING",
+            "name": "Critical Strike"
+          },
+          "value": 26,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+26 Critical Strike",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 62,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+62 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "sell_price": {
+        "value": 875428,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "87",
+          "silver": "54",
+          "copper": "28"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "description": "\"Dis be de only way.\" - Nek'zali",
+      "level": {
+        "value": 305,
+        "display_string": "Item Level 305"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/260408?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Lightless Lament",
+          "id": 260408
+        },
+        "display_string": "Transmogrified to:\nLightless Lament",
+        "item_modified_appearance_id": 302166
+      },
+      "durability": {
+        "value": 80,
+        "display_string": "Durability 80 / 80"
+      }
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/237840?namespace=static-12.1.7_71067-us"
+        },
+        "id": 237840
+      },
+      "enchantments": [
+        {
+          "display_string": "Enchanted: Enchant Weapon - Arcane Mastery |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+          "enchantment_id": 8041,
+          "enchantment_slot": {
+            "id": 0,
+            "type": "PERMANENT"
+          }
+        }
+      ],
+      "slot": {
+        "type": "OFF_HAND",
+        "name": "Off Hand"
+      },
+      "quantity": 1,
+      "context": 13,
+      "bonus_list": [
+        12214,
+        13655,
+        12497,
+        12066,
+        12693,
+        8960,
+        8793,
+        13622
+      ],
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "name": "Spellbreaker's Warglaive",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/237840?namespace=static-12.1.7_71067-us"
+        },
+        "id": 237840
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/2?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/2/item-subclass/9?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Warglaives",
+        "id": 9
+      },
+      "inventory_type": {
+        "type": "WEAPON",
+        "name": "One-Hand"
+      },
+      "binding": {
+        "type": "ON_ACQUIRE",
+        "name": "Binds when picked up"
+      },
+      "limit_category": "Unique-Equipped: Embellished (2)",
+      "weapon": {
+        "damage": {
+          "min_value": 136,
+          "max_value": 216,
+          "display_string": "136 - 216 Damage",
+          "damage_class": {
+            "type": "PHYSICAL",
+            "name": "Physical"
+          }
+        },
+        "attack_speed": {
+          "value": 2600,
+          "display_string": "Speed 2.60"
+        },
+        "dps": {
+          "value": 67.69231,
+          "display_string": "(67.7 damage per second)"
+        }
+      },
+      "stats": [
+        {
+          "type": {
+            "type": "INTELLECT",
+            "name": "Intellect"
+          },
+          "value": 348,
+          "display": {
+            "display_string": "+348 Intellect",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "AGILITY",
+            "name": "Agility"
+          },
+          "value": 60,
+          "is_negated": true,
+          "display": {
+            "display_string": "+60 Agility",
+            "color": {
+              "r": 128,
+              "g": 128,
+              "b": 128,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "STAMINA",
+            "name": "Stamina"
+          },
+          "value": 1110,
+          "display": {
+            "display_string": "+1,110 Stamina",
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "HASTE_RATING",
+            "name": "Haste"
+          },
+          "value": 40,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+40 Haste",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "type": {
+            "type": "MASTERY_RATING",
+            "name": "Mastery"
+          },
+          "value": 40,
+          "is_equip_bonus": true,
+          "display": {
+            "display_string": "+40 Mastery",
+            "color": {
+              "r": 0,
+              "g": 255,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ],
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/1245054?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Hunt",
+            "id": 1245054
+          },
+          "description": "Equip: Your spells and abilities have the chance to grant 85 secondary stats for 15 sec based on the target creature's type."
+        }
+      ],
+      "sell_price": {
+        "value": 1459349,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "145",
+          "silver": "93",
+          "copper": "49"
+        }
+      },
+      "requirements": {
+        "level": {
+          "value": 90,
+          "display_string": "Requires Level 90"
+        }
+      },
+      "level": {
+        "value": 285,
+        "display_string": "Item Level 285"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/260408?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Lightless Lament",
+          "id": 260408
+        },
+        "display_string": "Transmogrified to:\nLightless Lament",
+        "item_modified_appearance_id": 302166
+      },
+      "durability": {
+        "value": 120,
+        "display_string": "Durability 120 / 120"
+      },
+      "name_description": {
+        "display_string": "Radiance Crafted",
+        "color": {
+          "r": 25,
+          "g": 255,
+          "b": 25,
+          "a": 1
+        }
+      },
+      "modified_crafting_stat": [
+        {
+          "id": 36,
+          "type": "HASTE_RATING",
+          "name": "Haste"
+        },
+        {
+          "id": 32,
+          "type": "CRIT_RATING",
+          "name": "Critical Strike"
+        }
+      ]
+    },
+    {
+      "item": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/69209?namespace=static-12.1.7_71067-us"
+        },
+        "id": 69209
+      },
+      "slot": {
+        "type": "TABARD",
+        "name": "Tabard"
+      },
+      "quantity": 1,
+      "context": 14,
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "name": "Illustrious Guild Tabard",
+      "media": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/media/item/69209?namespace=static-12.1.7_71067-us"
+        },
+        "id": 69209
+      },
+      "item_class": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Armor",
+        "id": 4
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "inventory_type": {
+        "type": "TABARD",
+        "name": "Tabard"
+      },
+      "binding": {
+        "type": "TO_ACCOUNT",
+        "name": "Binds to Warband"
+      },
+      "spells": [
+        {
+          "spell": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/spell/97340?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Guild Champion",
+            "id": 97340
+          },
+          "description": "Equip: You champion the causes of your guild.  All guild reputation gains are increased by 50%."
+        }
+      ],
+      "sell_price": {
+        "value": 312500,
+        "display_strings": {
+          "header": "Sell Price:",
+          "gold": "31",
+          "silver": "25",
+          "copper": "0"
+        }
+      },
+      "level": {
+        "value": 1,
+        "display_string": "Item Level 1"
+      },
+      "transmog": {
+        "item": {
+          "key": {
+            "href": "https://us.api.blizzard.com/data/wow/item/23709?namespace=static-12.1.7_71067-us"
+          },
+          "name": "Tabard of Frost",
+          "id": 23709
+        },
+        "display_string": "Transmogrified to:\nTabard of Frost",
+        "item_modified_appearance_id": 9376
+      },
+      "is_subclass_hidden": true
+    }
+  ],
+  "equipped_item_sets": [
+    {
+      "item_set": {
+        "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item-set/1979?namespace=static-12.1.7_71067-us"
+        },
+        "name": "Devouring Reaver's Sheathe",
+        "id": 1979
+      },
+      "items": [
+        {
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/250036?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Devouring Reaver's Engine",
+            "id": 250036
+          },
+          "is_equipped": true
+        },
+        {
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/250034?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Devouring Reaver's Essence Grips",
+            "id": 250034
+          },
+          "is_equipped": true
+        },
+        {
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/250033?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Devouring Reaver's Intake",
+            "id": 250033
+          },
+          "is_equipped": true
+        },
+        {
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/250032?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Devouring Reaver's Pistons",
+            "id": 250032
+          }
+        },
+        {
+          "item": {
+            "key": {
+              "href": "https://us.api.blizzard.com/data/wow/item/250031?namespace=static-12.1.7_71067-us"
+            },
+            "name": "Devouring Reaver's Exhaustplates",
+            "id": 250031
+          },
+          "is_equipped": true
+        }
+      ],
+      "effects": [
+        {
+          "display_string": "Set: Void Ray damage increased by 10%.",
+          "required_count": 2,
+          "is_active": true
+        },
+        {
+          "display_string": "Set: Collapsing Star damage increased by 10% and it now generates 10 Fury.",
+          "required_count": 4,
+          "is_active": true
+        }
+      ],
+      "display_string": "Devouring Reaver's Sheathe (4/5)"
+    }
+  ]
+}
