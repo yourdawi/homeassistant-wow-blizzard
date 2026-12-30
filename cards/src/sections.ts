@@ -242,98 +242,151 @@ const CLASS_COLORS: Record<string, string> ={
     "Demon Hunter": "#A330C9",
     "Evoker": "#33937F", 
 }
-export function renderItemTooltip(item: EquippedItem) {
-  const statsHtml = (item.stats_detail || [])
-    .map((s) => `<div class="tt-line" style="color:${s.color}">${s.label}</div>`)
-    .join("");
 
-  const enchHtml = item.enchantment_display
-    ? `<div class="tt-ench">${item.enchantment_display}</div>`
-    : "";
+function renderClassesLine(classesDisplay?: string | null): TemplateResult | typeof nothing {
+  if (!classesDisplay) return nothing;
+  const match = classesDisplay.match(/^(Classes:\s*)(.+)$/);
+  if (!match) {
+    return html`<div class="tt-line">${classesDisplay}</div>`;
+  }
 
-  const socketsHtml = (item.sockets || [])
-    .map((sock) => {
-      const gemName = sock.name || "Empty Socket";
-      const bonus = sock.display_string ? ` (${sock.display_string})` : "";
-      return `<div class="tt-socket">◇ ${gemName}${bonus}</div>`;
-    })
-    .join("");
+  const [, prefix, rawClasses] = match;
+  const classNames = rawClasses.split(",").map((part) => part.trim()).filter(Boolean);
 
-  const setHtml = item.set_info
-    ? `
-      <div class="tt-section tt-set">
-        ${item.set_info.display_string ? `<div class="tt-gold">${item.set_info.display_string}</div>` : ""}
-        ${(item.set_info.items || [])
-          .map(
-            (i) =>
-              `<div class="${i.is_equipped ? "tt-set-equipped" : "tt-muted"}">${i.name}</div>`
-          )
-          .join("")}
-        <div class="tt-spacer"></div>
-        ${(item.set_info.effects || [])
-          .map(
-            (ef) =>
-              `<div class="${ef.is_active ? "tt-green" : "tt-muted"}">(${ef.required_count}) Set: ${ef.text}</div>`
-          )
-          .join("")}
-      </div>`
-    : "";
+  return html`
+    <div class="tt-line">
+      ${prefix}
+      ${classNames.map((cls, idx) => {
+        const color = CLASS_COLORS[cls] ?? "#ffffff";
+        return html`
+          ${idx > 0 ? ", " : ""}
+          <span style=${styleMap({ color })}>${cls}</span>
+        `;
+      })}
+    </div>
+  `;
+}
 
+export function renderItemTooltip(item: EquippedItem): TemplateResult {
+  const stats = item.stats_detail ?? [];
+  const sockets = item.sockets ?? [];
+  const setInfo = item.set_info;
   const sell = item.sell_price;
-  const sellHtml = sell
-    ? `<div class="tt-section tt-sell">
-        ${sell.header}
-        <span class="coin-g">${sell.gold}</span><span class="dot-g">●</span>
-        <span class="coin-s">${sell.silver}</span><span class="dot-s">●</span>
-        <span class="coin-c">${sell.copper}</span><span class="dot-c">●</span>
-      </div>`
-    : "";
+  const hasFooterMeta = Boolean(item.durability || item.classes_display || item.required_level);
 
-  const classesHtml = item.classes_display
-  ? item.classes_display.replace(
-      /Classes:\s*(.+)/,
-      (_match, cls: string) => {
-        const key = cls.trim();
-        const color = CLASS_COLORS[key] ?? "#ffffff";
-        return `Classes: <span style="color:${color}">${cls}</span>`;
-      },
-    )
-  : "";
-
-  return `
+  return html`
     <div class="wow-tooltip">
-      <div class="tt-title" style="color:${item.quality_color || "#ffffff"}">${item.name}</div>
-      ${
-        item.name_description
-          ? `<div class="tt-line" style="color:${item.name_description.color}">${item.name_description.text}</div>`
-          : ""
-      }
-      ${item.level_display ? `<div class="tt-gold">${item.level_display}</div>` : ""}
-      ${
-        item.transmog_display
-          ? `<div class="tt-transmog">${item.transmog_display.replace(/\n/g, "<br>")}</div>`
-          : ""
-      }
-      ${item.binding ? `<div class="tt-line">${item.binding}</div>` : ""}
+      <div class="tt-title" style=${styleMap({ color: item.quality_color || "#ffffff" })}>
+        ${item.name}
+      </div>
+
+      ${item.name_description?.text
+        ? html`
+            <div
+              class="tt-line"
+              style=${styleMap({ color: item.name_description.color || "#00ff00" })}
+            >
+              ${item.name_description.text}
+            </div>
+          `
+        : nothing}
+
+      ${item.level_display
+        ? html`<div class="tt-gold">${item.level_display}</div>`
+        : nothing}
+
+      ${item.transmog_display
+        ? html`<div class="tt-transmog">${item.transmog_display}</div>`
+        : nothing}
+
+      ${item.binding
+        ? html`<div class="tt-line">${item.binding}</div>`
+        : nothing}
+
       <div class="tt-row">
         <span>${item.slot || ""}</span>
         <span>${item.subclass || ""}</span>
       </div>
-      ${item.armor_display ? `<div class="tt-line">${item.armor_display}</div>` : ""}
-      ${statsHtml}
-      ${enchHtml}
-      ${socketsHtml}
-      ${
-        item.durability || classesHtml || item.required_level
-          ? `<div class="tt-section">
-              ${item.durability ? `<div class="tt-line">${item.durability}</div>` : ""}
-              ${classesHtml ? `<div class="tt-line">${classesHtml}</div>` : ""}
-              ${item.required_level ? `<div class="tt-line">${item.required_level}</div>` : ""}
-            </div>`
-          : ""
-      }
-      ${setHtml}
-      ${sellHtml}
+
+      ${item.armor_display
+        ? html`<div class="tt-line">${item.armor_display}</div>`
+        : nothing}
+
+      ${stats.map(
+        (s) => html`
+          <div class="tt-line" style=${styleMap({ color: s.color || "#ffffff" })}>
+            ${s.label}
+          </div>
+        `,
+      )}
+
+      ${item.enchantment_display
+        ? html`<div class="tt-ench">${item.enchantment_display}</div>`
+        : nothing}
+
+      ${sockets.map((sock) => {
+        const gemName = sock.name || "Empty Socket";
+        const bonus = sock.display_string ? ` (${sock.display_string})` : "";
+        return html`<div class="tt-socket">◇ ${gemName}${bonus}</div>`;
+      })}
+
+      ${hasFooterMeta
+        ? html`
+            <div class="tt-section">
+              ${item.durability ? html`<div class="tt-line">${item.durability}</div>` : nothing}
+              ${renderClassesLine(item.classes_display)}
+              ${item.required_level
+                ? html`<div class="tt-line">${item.required_level}</div>`
+                : nothing}
+            </div>
+          `
+        : nothing}
+
+      ${setInfo
+        ? html`
+            <div class="tt-section tt-set">
+              ${setInfo.display_string
+                ? html`<div class="tt-gold">${setInfo.display_string}</div>`
+                : nothing}
+              ${(setInfo.items ?? []).map(
+                (entry) => html`
+                  <div
+                    class=${classMap({
+                      "tt-set-equipped": Boolean(entry.is_equipped),
+                      "tt-muted": !entry.is_equipped,
+                    })}
+                  >
+                    ${entry.name}
+                  </div>
+                `,
+              )}
+              <div class="tt-spacer"></div>
+              ${(setInfo.effects ?? []).map(
+                (ef) => html`
+                  <div
+                    class=${classMap({
+                      "tt-green": Boolean(ef.is_active),
+                      "tt-muted": !ef.is_active,
+                    })}
+                  >
+                    (${ef.required_count}) Set: ${ef.text}
+                  </div>
+                `,
+              )}
+            </div>
+          `
+        : nothing}
+
+      ${sell
+        ? html`
+            <div class="tt-section tt-sell">
+              ${sell.header}
+              <span class="coin-g">${sell.gold}</span><span class="dot-g">●</span>
+              <span class="coin-s">${sell.silver}</span><span class="dot-s">●</span>
+              <span class="coin-c">${sell.copper}</span><span class="dot-c">●</span>
+            </div>
+          `
+        : nothing}
     </div>
   `;
 }
