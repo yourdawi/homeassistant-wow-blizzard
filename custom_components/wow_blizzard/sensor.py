@@ -554,6 +554,24 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
               if isinstance(sell_strings, dict)
               else None
           )
+          
+          spells = []
+          for sp in item.get("spells") or []:
+              if not isinstance(sp, dict):
+                  continue
+              spell_obj = sp.get("spell") or {}
+              desc = _clean_wow_text(sp.get("description"))
+              name = _clean_wow_text(spell_obj.get("name"))
+              spell_id = _positive_int(spell_obj.get("id"))
+              if desc or name:
+                  spells.append({
+                      "id": spell_id,
+                      "name": name,
+                      "description": desc,
+                  })
+
+          description = _clean_wow_text(item.get("description"))
+
       
           requirements = item.get("requirements") or {}
           level_obj = item.get("level") or {}
@@ -594,6 +612,8 @@ class WoWDataUpdateCoordinator(DataUpdateCoordinator):
               "gem_count": gem_count,
               "has_empty_socket": has_empty_socket,
               # Tooltip footer & set metadata
+              "description": description,
+              "spells": spells,
               "durability": (item.get("durability") or {}).get("display_string"),
               "required_level": (requirements.get("level") or {}).get("display_string"),
               "classes_display": (requirements.get("playable_classes") or {}).get("display_string"),
