@@ -504,6 +504,7 @@ export const blockStyles = css`
   /* Paper doll */
   .paperdoll {
     display: grid;
+    overflow: visible;
     grid-template-columns: auto 1fr auto;
     gap: 6px 10px;
   }
@@ -511,7 +512,10 @@ export const blockStyles = css`
     display: flex;
     flex-direction: column;
     gap: 6px;
+    overflow: visible;
   }
+  
+  
   /* Renders have wide empty margins; crop them so the figure fills the column */
   .figure {
     min-height: 0;
@@ -526,6 +530,7 @@ export const blockStyles = css`
     display: flex;
     justify-content: center;
     gap: 6px;
+    overflow: visible;
   }
   .slot {
     position: relative;
@@ -536,6 +541,7 @@ export const blockStyles = css`
     background: #000;
     box-shadow: 0 0 6px color-mix(in srgb, var(--quality, #000) 40%, transparent);
     isolation: isolate;
+    overflow: visible;
   }
   .slot-tooltip {
     display: none;
@@ -726,55 +732,119 @@ export const blockStyles = css`
   z-index: 9999;
   top: 0;
   left: calc(100% + 10px);
+  box-sizing: border-box;
   width: max-content;
   min-width: 240px;
-  max-width: min(340px, 80vw);
+  max-width: min(340px, calc(100vw - 32px));
   padding: 10px 12px;
   border: 1px solid #3b3f66;
   border-radius: 4px;
-  background: rgba(10, 12, 28, 0.97);
-  box-shadow: 0 0 0 1px #05060d, 0 10px 28px rgba(0, 0, 0, 0.75);
+  background: rgba(10, 12, 28, 0.98);
+  box-shadow: 0 0 0 1px #05060d, 0 12px 30px rgba(0, 0, 0, 0.85);
   color: #f3f4f6;
   font-size: 13px;
   line-height: 1.35;
   white-space: normal;
+  overflow-wrap: anywhere;
   text-align: left;
   pointer-events: none;
 }
-
-/* Right column: flip to the left so it doesn't clip off the card */
+  
+  /* Right column: flip to the left so it doesn't clip off the card */
   .paperdoll > .slots:nth-of-type(3) .wow-tooltip {
-  left: auto;
-  right: calc(100% + 10px);
-}
-
-/* Weapons row: pop above the icons */
+    left: auto;
+    right: calc(100% + 10px);
+  }
+  
+  /* Weapons row: pop above the icons */
   .paperdoll > .weapons .wow-tooltip {
-  top: auto;
-  left: 50%;
-  bottom: calc(100% + 10px);
-  transform: translateX(-50%);
-}
-
+    top: auto;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+  }
+  
   .slot:hover .wow-tooltip,
   .slot:focus-within .wow-tooltip {
-  display: block;
-}
-
+    display: block;
+    z-index: 50;
+  }
+  
   .wow-tooltip .tt-title {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 2px;
-  white-space: normal;
-}
-
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    white-space: normal;
+  }
+  
   .wow-tooltip .tt-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  
+  .wow-tooltip .tt-section {
+    margin-top: 8px;
+  }
+  
+  .wow-tooltip .tt-spacer {
+    height: 6px;
+  }
+  
+  .wow-tooltip .tt-gold {
+    color: #ffd100;
+  }
+  
+  .wow-tooltip .tt-green {
+    color: #1eff00;
+  }
+  
+  .wow-tooltip .tt-ench {
+    color: #1eff00;
+    margin-top: 6px;
+  }
+  
+  .wow-tooltip .tt-socket {
+    color: #e5e7eb;
+    margin-top: 4px;
+  }
+  
   .wow-tooltip .tt-transmog {
-  white-space: pre-line;
-}
+    color: #e0aaff;
+    white-space: pre-line;
+    margin: 2px 0;
+  }
+  
+  .wow-tooltip .tt-set-equipped {
+    color: #d8b4fe;
+    padding-left: 10px;
+  }
+  
+  .wow-tooltip .tt-muted {
+    color: #8b8fa3;
+    padding-left: 10px;
+  }
+  
+  .wow-tooltip .tt-sell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .wow-tooltip .coin-g,
+  .wow-tooltip .dot-g {
+    color: #ffd100;
+  }
+  
+  .wow-tooltip .coin-s,
+  .wow-tooltip .dot-s {
+    color: #c7c7cf;
+  }
+  
+  .wow-tooltip .coin-c,
+  .wow-tooltip .dot-c {
+    color: #ed7d31;
+  }
+
 `;
