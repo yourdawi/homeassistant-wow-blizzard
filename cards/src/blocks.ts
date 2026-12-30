@@ -718,6 +718,63 @@ export const blockStyles = css`
   .slot.enchanted::before,
   .slot.enchanted::after {
     animation: none;
-  }
+  } 
+}
+  .wow-tooltip {
+  display: none;
+  position: absolute;
+  z-index: 9999;
+  top: 0;
+  left: calc(100% + 10px);
+  width: max-content;
+  min-width: 240px;
+  max-width: min(340px, 80vw);
+  padding: 10px 12px;
+  border: 1px solid #3b3f66;
+  border-radius: 4px;
+  background: rgba(10, 12, 28, 0.97);
+  box-shadow: 0 0 0 1px #05060d, 0 10px 28px rgba(0, 0, 0, 0.75);
+  color: #f3f4f6;
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+}
+
+/* Right column: flip to the left so it doesn't clip off the card */
+  .paperdoll > .slots:nth-of-type(3) .wow-tooltip {
+  left: auto;
+  right: calc(100% + 10px);
+}
+
+/* Weapons row: pop above the icons */
+  .paperdoll > .weapons .wow-tooltip {
+  top: auto;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+
+  .slot:hover .wow-tooltip,
+  .slot:focus-within .wow-tooltip {
+  display: block;
+}
+
+  .wow-tooltip .tt-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 2px;
+  white-space: normal;
+}
+
+  .wow-tooltip .tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+  .wow-tooltip .tt-transmog {
+  white-space: pre-line;
 }
 `;
