@@ -727,6 +727,33 @@ export const blockStyles = css`
     white-space: pre-line;
     pointer-events: none;
   }
+  
+  /* Left column: open inward (right) so it stays inside the card */
+  .paperdoll > .slots:first-child .slot-tooltip {
+    top: 0;
+    bottom: auto;
+    left: calc(100% + 10px);
+    right: auto;
+    transform: none;
+  }
+  
+  /* Right column: open inward (left) so it stays inside the card */
+  .paperdoll > .slots:nth-of-type(3) .slot-tooltip {
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: calc(100% + 10px);
+    transform: none;
+  }
+  
+  /* Weapons row: pop above the icons */
+  .paperdoll > .weapons .slot-tooltip {
+    top: auto;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+  }
+  
   /* Detailed Blizzard-style tooltip */
   .wow-tooltip {
     display: none;
