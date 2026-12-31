@@ -372,6 +372,7 @@ sections:
 | `show_render` | `true` | Shows the character render in the background, or between the item slots of the equipment section. |
 | `show_slot_badges` | `true` | Shows sockets, gems and a transmog symbol on the item slots of the equipment section. |
 | `show_enchant_glint` | `false` | Shows an animated glint on the border of enchanted items. |
+| `show_detailed_tooltips` | `true` | Show detailed tooltips for equipped items, similar to in-game tooltips.
 
 The header is always shown: portrait, name, title, level, race, class and spec in class color, guild, realm and item level.
 
