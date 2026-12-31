@@ -106,6 +106,7 @@ const progress: Renderer = (ctx) => {
 interface SlotBadgeState {
   socketTotal: number;
   gemCount: number;
+  hasEmptySocket: boolean;
   hasEnchant: boolean;
   hasTransmog: boolean;
 }
