@@ -106,10 +106,8 @@ const progress: Renderer = (ctx) => {
 interface SlotBadgeState {
   socketTotal: number;
   gemCount: number;
-  hasEmptySocket: boolean;
   hasEnchant: boolean;
   hasTransmog: boolean;
-  summary: string;
 }
 
 // Compute normalized socket/gem, enchant, and transmog indicators for a slot
@@ -143,7 +141,6 @@ function slotBadgeState(item: EquippedItem): SlotBadgeState {
     hasEmptySocket,
     hasEnchant,
     hasTransmog,
-    summary: parts.join(" · "),
   };
 }
 

@@ -367,6 +367,7 @@ def test_parse_equipment_immutables_real_classic_progression_return():
         
 def test_parse_equipment_immutables_real_forever_return():
   # forever character (fetched on 2026-12-30T02:41:00Z)
+
   payload = _load_fixture("equipment_sample_forever.json")
   parsed = WoWDataUpdateCoordinator._parse_equipment(payload)
 

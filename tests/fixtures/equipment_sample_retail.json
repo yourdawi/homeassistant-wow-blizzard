@@ -1,22 +1,22 @@
 {
   "_links": {
     "self": {
-      "href": "https://us.api.blizzard.com/profile/wow/character/illidan/retaildhdummy/equipment?namespace=profile-us"
+      "href": "https://us.api.blizzard.com/profile/wow/character/testrealm/retaildhdummy/equipment?namespace=profile-us"
     }
   },
   "character": {
     "key": {
-      "href": "https://us.api.blizzard.com/profile/wow/character/illidan/retaildhdummy?namespace=profile-us"
+      "href": "https://us.api.blizzard.com/profile/wow/character/testrealm/retaildhdummy?namespace=profile-us"
     },
     "name": "Retail DemonHunter Dummy",
-    "id": 229469544,
+    "id": 2,
     "realm": {
       "key": {
-        "href": "https://us.api.blizzard.com/data/wow/realm/57?namespace=dynamic-us"
+        "href": "https://us.api.blizzard.com/data/wow/realm/1?namespace=dynamic-us"
       },
-      "name": "Illidan",
-      "id": 57,
-      "slug": "illidan"
+      "name": "Test Realm",
+      "id": 1,
+      "slug": "testrealm"
     },
     "slug": "retaildhdummy"
   },
